@@ -1,0 +1,2549 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>團隊合作的 AI 轉型之道</title><style id="slide-style" data-slide-style>
+:root{--ink:#17334d;--blue:#2563a0;--mist:#eaf2f8;--line:#bacbd8;--muted:#526778;--rust:#a84319;color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#e5ebf0}
+main{position:relative;max-width:1600px;margin:22px auto 64px;width:94vw;background:white;min-height:calc(100dvh - 86px)}
+section{display:flex;align-items:center;gap:3vw;min-height:inherit;padding:clamp(44px,7vh,82px) 5% 5vh}
+[hidden]{display:none!important}
+.sheet{min-width:0;flex:1}
+h1{margin:0 0 clamp(24px,5vh,65px);font-size:clamp(34px,4.1vw,70px);line-height:1.18;letter-spacing:-.032em;text-wrap:balance}
+h2{font-size:clamp(20px,2vw,33px);line-height:1.4;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:clamp(18px,2.5vw,42px);align-items:start}
+.grid>h2,.grid>p{grid-column:1/-1}
+article,.grid>details{padding:18px 0;border-top:1px solid var(--line)}
+article>strong,summary{font-size:clamp(20px,2.25vw,38px);line-height:1.3;color:var(--blue)}
+p,dd{font-size:clamp(17px,1.55vw,25px);line-height:1.55;margin:.5em 0}
+summary,button{cursor:pointer}summary::marker{color:var(--rust)}
+.visual{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-family:inherit}svg .small{font-size:22px;fill:var(--muted)}svg .label{font-size:28px;font-weight:600}svg .large{font-size:43px;font-weight:650}svg .white{fill:white}svg .code,code,kbd{font-family:ui-monospace,monospace}svg .line{stroke:var(--line);stroke-width:2;fill:none}svg .flow{stroke:var(--blue);stroke-width:3;fill:none;marker-end:url(#arrow)}
+#p4 .flow{stroke:var(--rust);marker-end:url(#step-arrow)}
+.examples{border-top:1px solid var(--line);padding:10px 0}.examples summary{font-size:16px}.examples dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin:12px 0}.examples dt{font-weight:700}.examples dd{margin:4px 0;font-size:16px}
+#p6 article,#p14 article{padding:clamp(18px,2.5vw,40px);background:var(--mist);border:0}#p14 .weak-assert{background:#faf0e9}
+#p14 pre{font-size:clamp(15px,1.35vw,22px);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#p14 .weak-assert pre{border:1px solid var(--rust);padding:8px 12px}
+#p16 .grid,#p14 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#p14 article{align-self:stretch}
+#workshop-ai-risk .takeaway{color:var(--rust);font-size:clamp(23px,3vw,48px);font-weight:750;text-wrap:balance}
+#p16 .takeaway{color:var(--ink);font-size:clamp(20px,2vw,32px)}
+@media(max-width:620px){#p16 .grid,#p14 .grid{grid-template-columns:minmax(0,1fr)}}
+#p16 details ol{font-size:clamp(17px,1.55vw,25px);line-height:1.55}
+#p11 .grid:has(details) article details summary{font-size:18px}
+#p16 .grid>details{grid-column:1/-1}#p16 summary{font-size:21px}
+.contract{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(14px,2vw,32px);align-items:start}
+.contract article{padding:18px 0 0;border-top:3px solid var(--blue)}
+.contract article:first-child{padding:18px;background:var(--ink);color:white;border-color:var(--ink)}
+.contract article:first-child{grid-column:1;grid-row:1 / span 4}
+.contract article:nth-child(2),.contract article:nth-child(3){display:grid;grid-template-rows:subgrid;grid-row:1 / span 4;align-self:stretch}
+.contract h2{margin-bottom:10px}.contract p+p{border-top:1px solid var(--line);padding-top:10px}
+.contract small{display:block;font-size:14px;font-weight:500;letter-spacing:.02em;margin-bottom:4px}
+.contract code{font-size:.86em;font-weight:bold;white-space:nowrap}
+aside,.note-scroll-controls{display:none}
+[data-slide-deck].slide-navigation-notes-open >section{display:grid;grid-template-columns:minmax(0,1fr) 33%}
+.slide-navigation-notes-open aside,.slide-navigation-notes-open .note-scroll-controls{display:block;grid-area:1/2;min-width:0}
+.note-scroll-controls{position:relative;height:min(100%,calc(100dvh - 180px));pointer-events:none}
+aside{background:#f2f6f9;padding:20px 34px 20px 24px;max-height:calc(100dvh - 180px);overflow:auto;scrollbar-color:var(--line) transparent}
+.note-scroll{position:absolute;right:9px;width:24px;pointer-events:auto;height:24px;display:grid;place-items:center;padding:0;color:var(--blue);background:#e4edf4}
+.note-scroll::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.note-scroll[data-edge="top"]{top:4px}
+.note-scroll[data-edge="top"]::before{transform:translateY(2px) rotate(225deg)}
+.note-scroll[data-edge="bottom"]{bottom:4px}
+.slide-navigation-notes-open h1{font-size:clamp(29px,3.2vw,54px)}aside h2{font-size:33px}aside h3{font-size:25.5px;color:var(--blue);margin:20px 0 5px}aside ul{padding-inline-start:1.2em;margin:0}aside li{font-size:24px;line-height:1.58;margin:5px 0}aside li::marker{color:var(--muted)}
+main{isolation:isolate}main:focus{outline:none}main>section{isolation:isolate}
+button{font:inherit;border:0;background:transparent;color:inherit;padding:8px 12px;border-radius:4px}button:hover:not(:disabled),button[aria-pressed=true]{background:#d1dfeb}button:disabled{opacity:.4;cursor:default}button:focus-visible,summary:focus-visible,aside:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+nav{position:fixed;z-index:3;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,32px);background:rgb(229 235 240 / 92%);color:#9faab3;min-height:48px;font-size:14px;padding:3px 10px}
+nav button{padding:8px;white-space:nowrap}nav button:focus-visible{outline:0;background:#d7e3ed;box-shadow:inset 0 -2px #678297}
+nav .paging,nav .tools{display:flex;align-items:center;justify-content:center;gap:6px}
+nav .tools{border-inline-start:1px solid var(--line);padding-inline-start:16px}
+kbd{font-size:11px;border:1px solid var(--line);padding:1px 3px}
+output{font-variant-numeric:tabular-nums;white-space:nowrap}
+::selection{background:#f7d6bb;color:var(--ink)}
+@media(max-width:780px){main{width:100%;margin:0 0 54px;min-height:calc(100dvh - 54px)}section{display:block;padding:36px 5vw 26px}[data-slide-deck].slide-navigation-notes-open >section{grid-template-columns:minmax(0,1fr);gap:0}.slide-navigation-notes-open aside,.slide-navigation-notes-open .note-scroll-controls{grid-area:2/1;margin-top:20px}.slide-navigation-notes-open aside{max-height:58dvh}.note-scroll-controls{height:min(calc(100% - 20px),58dvh)}.examples dl{grid-template-columns:1fr 1fr}.visual{min-width:650px}.sheet:has(.visual){overflow-x:auto}.slide-navigation-notes-open h1{font-size:34px}#cue{position:fixed;bottom:48px}}
+@media(max-width:620px){
+  :root{--nav-height:86px}
+  nav{min-height:var(--nav-height);gap:0;flex-direction:column;padding:2px 0}
+  nav .tools{padding:0;border:0;gap:2px}nav .tools button{font-size:13px;padding:8px 5px}
+  main{min-height:calc(100dvh - var(--nav-height));margin-bottom:var(--nav-height)}
+  .contract{min-width:640px}#p9 .sheet{overflow-x:auto}
+}
+@media print{@page{size:landscape;margin:10mm}body,main{background:white}main{width:auto;margin:0}section[hidden],section{display:block!important;min-height:0;break-after:page;padding:20px}section:last-of-type{break-after:auto}.tools,nav,#cue,aside,.note-scroll-controls{display:none!important}.visual{max-height:60vh}.sheet{overflow:visible!important}}
+.case-line{padding-top:12px;border-top:1px solid var(--line);color:var(--blue)}
+@media screen and (min-width:781px){.sheet:has(.case-line) .visual{max-height:42vh}}
+button:hover:not(:disabled),button[aria-pressed=true]{color:var(--ink)}
+nav button:hover:not(:disabled),nav button[aria-pressed=true]{color:#657b8d}
+.examples{padding-inline:12px}
+@media screen and (min-width:781px){.sheet:has(.examples[open]) .visual{max-height:37vh}.sheet:has(.examples[open]) h1{margin-bottom:16px}}
+
+/* Keep the staged entrance and restart individual graphics at their local timing. */
+@media screen {
+  .team-issue[data-animation="entrance"] { --entrance-delay:var(--issue-delay,0ms); }
+  #p2:not([inert]) .team-issue[data-animation] .decision-outline { animation: decision-signal 540ms ease-in-out both; }
+  #p2:not([inert]) .team-issue[data-animation] .decision-outline:nth-child(2) { animation-delay: 240ms; }
+  #p2:not([inert]) .team-issue[data-animation] .decision-outline:nth-child(3) { animation-delay: 480ms; }
+  #p2:not([inert]) .team-issue[data-animation] .review-request { animation: queue-signal 850ms ease-in-out var(--entrance-delay,0ms) both; }
+  #p2:not([inert]) .team-issue[data-animation] .review-approved { animation: approval-signal 650ms ease-in-out calc(var(--entrance-delay,0ms) + 670ms) both; }
+  #p2:not([inert]) .team-issue[data-animation] .handoff-break { animation: break-signal 880ms ease-in-out calc(var(--entrance-delay,0ms) + 190ms) both; }
+  #p2:not([inert]) .team-issue[data-animation] .handoff-missing { animation: break-signal 800ms ease-in-out calc(var(--entrance-delay,0ms) + 410ms) both; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #p2:not([inert]) .team-issue[data-animation] .review-request { animation-name: review-queue; }
+  #p2:not([inert]) .team-issue[data-animation] .review-approved { animation-name: review-release; }
+  #p2:not([inert]) .team-issue[data-animation] .handoff-fall { animation: handoff-loss 1100ms ease-in-out var(--entrance-delay,0ms) both; }
+}
+@keyframes decision-signal {
+  0%, 100% { opacity: .24; }
+  45%, 65% { opacity: 1; }
+}
+@keyframes review-queue {
+  from, to { transform: translateY(0); }
+  55%, 75% { fill: #a84319; transform: translateY(3px); }
+}
+@keyframes review-release {
+  from { opacity: .2; transform: translateY(-16px); }
+  50%, 75% { opacity: 1; stroke: #a84319; stroke-width: 4px; }
+  to { transform: translateY(0); }
+}
+@keyframes handoff-loss {
+  from { transform: translate(-24px, -31px); }
+  to { transform: translate(0, 0); }
+}
+@keyframes queue-signal {
+  0%, 100% { fill: #bf7443; stroke-width: 0; }
+  45%, 65% { fill: #a84319; stroke: #a84319; stroke-width: 5px; }
+}
+@keyframes approval-signal {
+  from { opacity: .3; }
+  50%, 75% { opacity: 1; stroke: #a84319; stroke-width: 4px; }
+}
+@keyframes break-signal {
+  45%, 65% { stroke:#e85e13;stroke-width:13px; }
+}
+#p2 .decision-outline { opacity: .24; }
+
+h1 em{color:var(--rust);font-style:normal}
+#p1 h1{max-width:12em;margin-bottom:.52em;font-size:clamp(42px,6.2vw,104px);font-weight:850;line-height:1.06;text-wrap:initial}
+#p1 h1::after{content:"";display:block;width:clamp(64px,10vw,148px);height:clamp(5px,.55vw,9px);margin-top:.26em;background:#e85e13}
+.slide-navigation-notes-open #p1 h1{font-size:clamp(38px,4.6vw,76px)}
+.cover-problem,.cover-promise,.cover-method{max-width:32em}
+.cover-problem{font-size:clamp(20px,2.1vw,34px)}
+.cover-problem strong,.accent{color:var(--rust)}
+.cover-promise{font-size:clamp(22px,2.5vw,40px);font-weight:750;color:var(--blue);margin-block:.65em}
+.cover-method{border-top:1px solid var(--line);padding-top:1.15em;margin-top:1.3em;color:var(--muted)}
+.command-purpose{margin:0 0 .7em}
+#agent-brief h1{font-size:clamp(34px,5.2vw,84px)}
+#agent-brief .workshop-rows strong{min-width:4em}
+.workshop-lead{margin-bottom:.6em;color:var(--muted)}
+.workshop-rows{list-style:none;padding:0;margin:0;font-size:clamp(17px,2vw,31px);line-height:1.4}
+.workshop-rows li{display:flex;align-items:baseline;gap:.9em;padding:.5em 0;border-top:1px solid var(--line)}
+.workshop-rows strong{flex:0 0 auto;color:var(--blue)}
+.faq-emphasis{margin:clamp(18px,4vh,42px) 0 0;font-size:clamp(23px,3vw,48px);font-weight:750;color:var(--rust);text-wrap:balance}
+@media(max-width:620px){.workshop-rows li:has(strong){display:grid;gap:.15em}}
+.lesson-grid article{border-top:3px solid var(--blue)}
+.takeaway{margin-top:clamp(18px,4vh,42px);padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:clamp(16px,1.4vw,22px)}
+.note-takeaway{color:var(--blue);font-weight:650}
+.evolution{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px;padding:0;margin:0}
+.evolution li{border-top:3px solid var(--blue);padding-top:14px;position:relative}
+.evolution li:not(:last-child)::after{content:"";position:absolute;right:-43px;top:-12px;width:38px;height:20px;background:var(--rust);clip-path:polygon(0 38%,60% 38%,60% 0,100% 50%,60% 100%,60% 62%,0 62%)}
+.evolution span,.evolution strong{display:block}
+.evolution span{color:var(--muted);margin-bottom:8px}
+.evolution strong{color:var(--blue);font-size:clamp(20px,2.3vw,37px)}
+.evolution li:last-child strong{color:var(--rust)}
+.closing-line{font-size:clamp(21px,2.3vw,36px);text-wrap:pretty}
+.closing-action{color:var(--rust);font-weight:750;font-size:clamp(28px,3.6vw,60px);text-wrap:balance}
+#closing .sheet{text-align:center}
+#closing .closing-line{color:var(--blue);overflow-wrap:anywhere}
+.cue-line{overflow-wrap:anywhere}
+@media(max-width:620px){.evolution{grid-template-columns:1fr;gap:48px;padding-left:12px}.evolution li{padding-inline:12px;border-top:0;border-left:3px solid var(--blue)}.evolution li:not(:last-child)::after{left:-20.5px;right:auto;top:auto;bottom:-34px;transform:rotate(90deg)}}
+@media print, (forced-colors:active){
+  .evolution li:not(:last-child)::after{content:"→";display:grid;place-content:center;background:none;clip-path:none;color:var(--rust);font:700 36px/1 sans-serif}
+}
+
+#chat-collaboration .v2-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,50px);list-style:none;margin:0;padding:0}
+#chat-collaboration .v2-flow li{position:relative;border-top:3px solid var(--blue);padding:clamp(12px,1.5vw,24px)}
+#chat-collaboration .v2-flow p{text-wrap:balance}
+#chat-collaboration .v2-flow li:nth-child(2){background:var(--mist)}
+#chat-collaboration .v2-flow li:last-child{background:var(--ink);color:white;border-color:var(--ink)}
+#chat-collaboration .v2-flow li:not(:last-child)::after{content:"→";position:absolute;top:10px;right:calc(clamp(20px,3vw,50px) * -.83);color:var(--blue);font-size:clamp(18px,2vw,30px)}
+#chat-collaboration .v2-return{margin-top:clamp(20px,4vh,46px);border-top:1px solid var(--line);padding-top:12px}
+#chat-collaboration .v2-return strong{color:var(--rust)}
+@media(max-width:760px){
+  #chat-collaboration .v2-flow{grid-template-columns:minmax(0,1fr);gap:18px}
+  #chat-collaboration .v2-flow li:not(:last-child)::after{content:"↓";top:auto;right:auto;bottom:-22px;left:16px}
+}
+
+.pain-map{margin:0}
+.pain-map>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45em 1.5em;padding:clamp(14px,2.6vh,30px) 0;border-top:1px solid var(--line)}
+.pain-map dt{width:5em;font-weight:700;font-size:clamp(20px,1.9vw,30px);color:var(--blue)}
+.pain-map dd{margin:0;font-size:clamp(21px,2.05vw,34px);font-weight:600}
+.pain-list{margin:0;padding-inline-start:1.15em;font-size:clamp(21px,1.95vw,32px);line-height:1.45}
+.pain-list li{break-inside:avoid;padding-block:.37em}
+.pain-list li::marker{color:var(--blue)}
+.pain-detail .sheet{container-type:inline-size}
+@container (min-width:690px){
+  .pain-list.pain-dense{columns:2;column-gap:2.5em;font-size:clamp(20px,1.65vw,27px)}
+}
+@media screen and (min-width:1000px){
+  .slide-navigation-notes-open .pain-detail:has(.pain-dense) h1{margin-bottom:clamp(16px,2.5vh,28px)}
+  .slide-navigation-notes-open .pain-dense{columns:2;column-gap:2em;font-size:clamp(18px,1.5vw,24px);line-height:1.4}
+  .slide-navigation-notes-open .pain-dense li{padding-block:.24em}
+}
+.pain-original{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font-family:inherit;font-size:clamp(18px,1.55vw,24px);line-height:1.58}
+@media(max-width:620px){
+  .pain-map dt{width:100%}
+  .pain-map>div{column-gap:1em}
+}
+
+.handoff-icon{display:inline-block;width:1.08em;height:.9em;vertical-align:-.03em;color:var(--blue);margin-inline:.21em}
+.handoff-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.assistant-example{margin:0 0 1em;padding:clamp(14px,2vw,30px);background:var(--mist);border-top:3px solid var(--blue)}
+.assistant-example h2{color:var(--blue)}
+.assistant-example p{margin-bottom:0}
+.assistant-brief{margin:0 0 1em;border-top:3px solid var(--blue);background:var(--mist);padding:.7em 1em;font-size:clamp(20px,2vw,32px);line-height:1.5}
+.assistant-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em 2em;margin:0}
+.assistant-plans>div{border-top:1px solid var(--line);padding-top:.5em}
+.assistant-plans dt{color:var(--blue);font-size:clamp(20px,2vw,32px);font-weight:700}
+.assistant-plans dd{margin:.15em 0 0}
+.assistant-asof{margin-bottom:0;color:var(--muted);font-size:clamp(16px,1.35vw,21px)}
+@media(max-width:620px){.assistant-plans{grid-template-columns:minmax(0,1fr);gap:.65em}}
+
+/* Carry the cover's ink, rules and rust accents into the workshop examples. */
+#agent-anything .sheet{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,54px)}
+#agent-anything h1{max-width:10ch;margin:0;font-size:clamp(52px,6.7vw,108px);font-weight:850;line-height:.98;text-wrap:balance}
+#agent-anything h1::after{content:"";display:block;width:1.4em;height:.085em;margin-top:.32em;background:#e85e13}
+.capability-map{width:100%;height:auto;display:block}
+.hero-prompt{grid-column:1/-1;margin:0;padding-top:.7em;border-top:1px solid var(--line);font-weight:650;color:var(--blue);font-size:clamp(20px,2.1vw,34px)}
+.tool-pair,.team-shift{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.2vw,54px)}
+.tool-pair article,.team-shift article{padding:clamp(15px,1.9vw,30px);border-top:3px solid var(--blue);background:var(--mist)}
+.tool-pair article:nth-child(2){background:#f4f7f9}
+.team-shift article:first-child{background:transparent;border-color:var(--line);padding-inline-start:0}
+.team-shift article:nth-child(2){position:relative}
+.team-shift article:nth-child(2)::before{content:"→";position:absolute;top:.45em;right:calc(100% + .19em);color:var(--rust);font:bold clamp(20px,2.5vw,40px)/1 sans-serif}
+.team-shift h2,.cloud-route li{color:var(--blue)}
+.cloud-vision{max-width:32em;font-size:clamp(22px,2.4vw,39px);font-weight:650;line-height:1.45}
+.cloud-route{display:flex;list-style:none;padding:0;margin:clamp(20px,4vh,46px) 0;gap:clamp(22px,3.2vw,54px)}
+.cloud-route li{flex:1;position:relative;padding:.55em 0;border-block:2px solid var(--line);font-weight:700;font-size:clamp(18px,1.9vw,31px)}
+.cloud-route li+li::before{content:"→";position:absolute;right:calc(100% + .28em);color:var(--rust)}
+.cloud-route li:nth-child(2){border-color:var(--blue)}
+#chat-cloud-workflow .case-line,#agent-first .case-line,#engineering-task-force .case-line{margin:1.1em 0 0;color:var(--ink)}
+.case-line strong{color:var(--rust)}
+#assistant-everyday .assistant-example{border-inline-start:5px solid var(--blue);border-top:0}
+#assistant-everyday .assistant-example p{max-width:42em}
+#assistant-first-task .assistant-brief{border:0;border-inline-start:5px solid var(--rust)}
+#assistant-first-task .assistant-plans dt{line-height:1.25}
+.pain-map>div:first-child,.pain-list{border-top:3px solid var(--blue)}
+.pain-list{padding-top:.35em}
+.pain-map>div:last-child{border-bottom:1px solid var(--line)}
+:is(#agent-centered,#feedback-loop,#diagnose-errors,#pm-role,#agent-review,#assistant-workday) .workshop-rows strong{flex-basis:35%}
+:is(#agent-centered,#feedback-loop,#diagnose-errors,#pm-role,#agent-review,#assistant-workday) .workshop-rows li:first-child{border-top:3px solid var(--blue)}
+:is(#shared-spec,#fast-cycle,#wish-accept,#code-understanding,#enterprise-agent) .lesson-grid article{align-self:stretch;padding-inline:clamp(12px,1.5vw,24px)}
+:is(#shared-spec,#fast-cycle,#wish-accept,#code-understanding,#enterprise-agent) .lesson-grid article:nth-child(2){background:var(--mist)}
+#shared-spec .lesson-grid article:first-child,#enterprise-agent .lesson-grid article:last-child{background:var(--ink);color:white;border-color:var(--ink)}
+#shared-spec .lesson-grid article:first-child strong,#enterprise-agent .lesson-grid article:last-child strong{color:white}
+#more-ambition .closing-action{padding-inline-start:.48em;border-inline-start:.12em solid var(--rust)}
+#more-ambition .closing-line{max-width:32em}
+.slide-navigation-notes-open #agent-anything h1{font-size:clamp(44px,4.8vw,78px)}
+@media(max-width:760px){
+  #agent-anything .sheet,.tool-pair,.team-shift{grid-template-columns:minmax(0,1fr)}
+  #agent-anything h1,.slide-navigation-notes-open #agent-anything h1{font-size:clamp(46px,10vw,72px);max-width:13ch}
+  .capability-map{max-width:470px}
+  .team-shift article:nth-child(2)::before{content:none}
+  .cloud-route{display:grid;gap:6px}
+  .cloud-route li{border-bottom:0}
+  .cloud-route li+li::before{content:none}
+}
+@media(max-width:620px){
+  :is(#shared-spec,#fast-cycle,#wish-accept,#code-understanding,#enterprise-agent) .lesson-grid{grid-template-columns:1fr}
+}
+
+@media print{
+  :is(#shared-spec .lesson-grid article:first-child,#enterprise-agent .lesson-grid article:last-child,#chat-collaboration .v2-flow li:last-child){
+    background:white;color:var(--ink);border-color:var(--blue)
+  }
+  :is(#shared-spec .lesson-grid article:first-child,#enterprise-agent .lesson-grid article:last-child,#chat-collaboration .v2-flow li:last-child) :is(strong,h2){color:var(--blue)}
+  :is(#shared-spec .lesson-grid article:first-child,#enterprise-agent .lesson-grid article:last-child,#chat-collaboration .v2-flow li:last-child) p{color:var(--ink)}
+}
+</style>
+<meta name="deck-source-sha256" content="80ab11311d346baa52548a96314f75dcba5daae2f32ef1441e4f5157ef4f9548" data-html-sha256="c94386dae283de7d7e84298db2514582a19ba21a7a02676c647ac386cb3abee6"><style>/* Presentation controls extracted from the Agentflow workshop deck. */
+:is(
+  #slide-navigation,
+  #slide-navigation-overview,
+  #slide-navigation-jump-dialog,
+  #slide-navigation-cue
+) {
+  font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+:is(
+  #slide-navigation,
+  #slide-navigation-overview,
+  #slide-navigation-jump-dialog,
+  #slide-navigation-cue
+),
+:is(
+    #slide-navigation,
+    #slide-navigation-overview,
+    #slide-navigation-jump-dialog,
+    #slide-navigation-cue
+  )
+  * {
+  box-sizing: border-box;
+}
+#slide-navigation-overview {
+  color: var(--slide-ink, #17334d);
+}
+#slide-navigation kbd {
+  font-family: ui-monospace, monospace;
+}
+[data-slide-deck] > section > aside,
+.note-scroll-controls {
+  display: none;
+}
+[data-slide-deck].slide-navigation-notes-open > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 33%;
+}
+[data-slide-deck].slide-navigation-notes-open > section > aside,
+[data-slide-deck].slide-navigation-notes-open .note-scroll-controls {
+  display: block;
+  grid-area: 1/2;
+  min-width: 0;
+}
+.note-scroll-controls {
+  position: relative;
+  height: min(100%, calc(100dvh - 180px));
+  pointer-events: none;
+}
+[data-slide-deck] > section > aside {
+  background: #f2f6f9;
+  padding: 20px 34px 20px 24px;
+  max-height: calc(100dvh - 180px);
+  overflow: auto;
+  scrollbar-color: var(--slide-line, #bacbd8) transparent;
+}
+.note-scroll {
+  position: absolute;
+  right: 9px;
+  width: 24px;
+  pointer-events: auto;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--slide-blue, #2563a0);
+  background: #e4edf4;
+}
+.note-scroll::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.note-scroll[data-edge="top"] {
+  top: 4px;
+}
+.note-scroll[data-edge="top"]::before {
+  transform: translateY(2px) rotate(225deg);
+}
+.note-scroll[data-edge="bottom"] {
+  bottom: 4px;
+}
+[data-slide-deck].slide-navigation-notes-open h1 {
+  font-size: clamp(29px, 3.2vw, 54px);
+}
+[data-slide-deck] > section > aside h2 {
+  font-size: 33px;
+}
+[data-slide-deck] > section > aside h3 {
+  font-size: 25.5px;
+  color: var(--slide-blue, #2563a0);
+  margin: 20px 0 5px;
+}
+[data-slide-deck] > section > aside ul {
+  padding-inline-start: 1.2em;
+  margin: 0;
+}
+[data-slide-deck] > section > aside li {
+  font-size: 24px;
+  line-height: 1.58;
+  margin: 5px 0;
+}
+[data-slide-deck] > section > aside li::marker {
+  color: var(--slide-muted, #526778);
+}
+#slide-navigation-cue {
+  position: fixed;
+  inset: 0 0 var(--slide-nav-height, 48px);
+  z-index: 2;
+  display: grid;
+  align-content: center;
+  padding: 8%;
+  background: var(--slide-ink, #17334d);
+  color: white;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: clamp(16px, 4.6vw, 84px);
+  line-height: 1.4;
+  font-weight: 640;
+}
+:is(
+    #slide-navigation,
+    #slide-navigation-overview,
+    #slide-navigation-jump-dialog
+  )
+  button,
+:where(.note-scroll-controls) button {
+  font: inherit;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+:is(
+    #slide-navigation,
+    #slide-navigation-overview,
+    #slide-navigation-jump-dialog
+  )
+  button:hover:not(:disabled),
+:is(
+    #slide-navigation,
+    #slide-navigation-overview,
+    #slide-navigation-jump-dialog
+  )
+  button[aria-pressed="true"],
+:where(.note-scroll-controls) button:hover:not(:disabled) {
+  background: #d1dfeb;
+  color: var(--slide-ink, #17334d);
+}
+:is(
+    #slide-navigation,
+    #slide-navigation-overview,
+    #slide-navigation-jump-dialog
+  )
+  button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+:is(
+    #slide-navigation,
+    #slide-navigation-overview,
+    #slide-navigation-jump-dialog
+  )
+  button:focus-visible,
+:where(.note-scroll-controls) button:focus-visible,
+[data-slide-deck] > section > aside:focus-visible {
+  outline: 3px solid var(--slide-rust, #a84319);
+  outline-offset: 2px;
+}
+#slide-navigation {
+  position: fixed;
+  z-index: 3;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 32px);
+  background: rgb(229 235 240 / 92%);
+  color: #9faab3;
+  min-height: var(--slide-nav-height, 48px);
+  font-size: 14px;
+  padding: 3px 10px;
+}
+#slide-navigation button {
+  padding: 8px;
+  white-space: nowrap;
+}
+#slide-navigation button:focus-visible {
+  outline: 0;
+  background: #d7e3ed;
+  box-shadow: inset 0 -2px #678297;
+}
+#slide-navigation .paging,
+#slide-navigation .tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#slide-navigation .tools {
+  border-inline-start: 1px solid var(--slide-line, #bacbd8);
+  padding-inline-start: 16px;
+}
+#slide-navigation kbd {
+  font-size: 11px;
+  border: 1px solid var(--slide-line, #bacbd8);
+  padding: 1px 3px;
+}
+#slide-navigation output {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#slide-navigation button:hover:not(:disabled),
+#slide-navigation button[aria-pressed="true"] {
+  color: #657b8d;
+}
+.cue-line {
+  overflow-wrap: anywhere;
+}
+[data-slide-deck] {
+  isolation: isolate;
+}
+[data-slide-deck]:focus {
+  outline: none;
+}
+[data-slide-deck] > section {
+  isolation: isolate;
+}
+@media screen {
+  :where([data-slide-deck]) {
+    margin-bottom: var(--slide-nav-height, 48px);
+  }
+}
+:where(
+    [data-slide-deck],
+    #slide-navigation,
+    #slide-navigation-overview,
+    #slide-navigation-jump-dialog
+  )
+  [hidden],
+[data-slide-deck][hidden],
+#slide-navigation-overview[hidden] {
+  display: none !important;
+}
+@media (max-width: 780px) {
+  [data-slide-deck].slide-navigation-notes-open > section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  [data-slide-deck].slide-navigation-notes-open > section > aside,
+  [data-slide-deck].slide-navigation-notes-open .note-scroll-controls {
+    grid-area: 2/1;
+    margin-top: 20px;
+  }
+  [data-slide-deck].slide-navigation-notes-open > section > aside {
+    max-height: 58dvh;
+  }
+  .note-scroll-controls {
+    height: min(calc(100% - 20px), 58dvh);
+  }
+  [data-slide-deck].slide-navigation-notes-open h1 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 620px) {
+  :root {
+    --slide-nav-height: 86px;
+  }
+  #slide-navigation {
+    gap: 0;
+    flex-direction: column;
+    padding: 2px 0;
+  }
+  #slide-navigation .tools {
+    padding: 0;
+    border: 0;
+    gap: 2px;
+  }
+  #slide-navigation .tools button {
+    font-size: 13px;
+    padding: 8px 5px;
+  }
+}
+@media print {
+  #slide-navigation,
+  #slide-navigation-cue,
+  [data-slide-deck] > section > aside,
+  .note-scroll-controls {
+    display: none !important;
+  }
+  [data-slide-deck] > section[hidden],
+  [data-slide-deck] > section {
+    display: block !important;
+    break-after: page;
+  }
+  [data-slide-deck] > section:last-of-type {
+    break-after: auto;
+  }
+}
+body:has(> #slide-navigation-overview:not([hidden])) {
+  background: #e5ebf0;
+  min-height: 100dvh;
+}
+#slide-navigation-overview {
+  width: min(94vw, 1440px);
+  margin: 0 auto;
+  padding-bottom: calc(var(--slide-nav-height, 48px) + 24px);
+}
+#slide-navigation-overview .overview-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  background: #e5ebf0;
+  padding: 18px 0;
+}
+#slide-navigation-overview .overview-head h1 {
+  color: var(--slide-ink, #17334d);
+  font-family: inherit;
+  font-weight: bold;
+  line-height: 1.18;
+  letter-spacing: -0.032em;
+  max-width: none;
+  font-size: clamp(24px, 3vw, 40px);
+  margin: 0;
+}
+#slide-navigation-overview .slide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr));
+  gap: clamp(14px, 2vw, 26px);
+  list-style: none;
+  padding: 8px 0 0;
+  margin: 0;
+}
+#slide-navigation-overview .slide-card {
+  position: relative;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--slide-line, #bacbd8);
+  border-radius: 6px;
+  overflow: hidden;
+  scroll-margin-block: calc(var(--slide-overview-header-height, 82px) + 8px)
+    calc(var(--slide-nav-height, 48px) + 12px);
+}
+#slide-navigation-overview .slide-card:has(button[aria-current="true"]) {
+  border-color: var(--slide-blue, #2563a0);
+  box-shadow: 0 0 0 1px var(--slide-blue, #2563a0);
+}
+#slide-navigation-overview .slide-card:has(button:focus-visible) {
+  outline: 3px solid var(--slide-blue, #2563a0);
+  outline-offset: 3px;
+}
+#slide-navigation-overview .slide-card:hover {
+  box-shadow: 0 2px 8px #17334d22;
+}
+#slide-navigation-overview .slide-preview {
+  aspect-ratio: 8/5;
+  overflow: hidden;
+  pointer-events: none;
+}
+#slide-navigation-overview .slide-preview iframe {
+  display: block;
+  width: 1440px;
+  height: 900px;
+  border: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--slide-thumbnail-scale, 0));
+}
+#slide-navigation-overview .slide-card button {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border-top: 1px solid var(--slide-line, #bacbd8);
+  border-radius: 0;
+  text-align: left;
+}
+#slide-navigation-overview .slide-card button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+#slide-navigation-overview .slide-card button:focus-visible {
+  outline: none;
+}
+#slide-navigation-overview .slide-card button:hover {
+  background: var(--slide-mist, #eaf2f8);
+}
+#slide-navigation-overview .slide-card button span {
+  color: var(--slide-blue, #2563a0);
+  font-variant-numeric: tabular-nums;
+}
+#slide-navigation-jump-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(660px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  border: 1px solid var(--slide-line, #bacbd8);
+  border-radius: 12px;
+  padding: clamp(12px, 3vw, 24px);
+  color: var(--slide-ink, #17334d);
+  background: #fff;
+}
+#slide-navigation-jump-dialog[open] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+#slide-navigation-jump-dialog .jump-form {
+  display: grid;
+  justify-items: start;
+}
+#slide-navigation-jump-dialog .jump-pages {
+  max-height: min(55dvh, 420px);
+  min-width: 0;
+  overflow: auto;
+  margin: 0;
+  padding: 3px;
+  list-style: none;
+  scrollbar-color: var(--slide-line, #bacbd8) transparent;
+}
+#slide-navigation-jump-dialog .jump-pages button {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#slide-navigation-jump-dialog .jump-pages button:focus-visible {
+  outline: 2px solid var(--slide-blue, #2563a0);
+  outline-offset: -2px;
+  background: #d1dfeb;
+}
+#slide-navigation-jump-dialog .jump-pages [aria-current="true"] {
+  background: var(--slide-mist, #eaf2f8);
+  font-weight: 650;
+}
+#slide-navigation-jump-dialog .jump-pages span {
+  font-variant-numeric: tabular-nums;
+  color: var(--slide-blue, #2563a0);
+}
+@media (max-width: 520px) {
+  #slide-navigation-jump-dialog[open] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  #slide-navigation-jump-dialog .jump-form {
+    display: flex;
+  }
+  #slide-navigation-jump-dialog .jump-form p {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 4px);
+  }
+  #slide-navigation-jump-dialog {
+    padding-block-start: 32px;
+  }
+}
+#slide-navigation-jump-dialog::backdrop {
+  background: rgb(26 31 36 / 65%);
+}
+:where(#slide-navigation-overview, #slide-navigation-jump-dialog) .jump-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 16px;
+}
+:is(#slide-navigation-overview, #slide-navigation-jump-dialog)
+  .jump-form
+  label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+:is(#slide-navigation-overview, #slide-navigation-jump-dialog)
+  .jump-form
+  input {
+  width: 5.2em;
+  min-height: 40px;
+  padding: 6px 9px;
+  border: 1px solid #788e9f;
+  border-radius: 4px;
+  color: var(--slide-ink, #17334d);
+  background: white;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+:is(#slide-navigation-overview, #slide-navigation-jump-dialog)
+  .jump-form
+  button {
+  background: var(--slide-ink, #17334d);
+  color: white;
+  min-height: 40px;
+}
+:is(#slide-navigation-overview, #slide-navigation-jump-dialog)
+  .jump-form
+  button:hover:not(:disabled) {
+  background: var(--slide-blue, #2563a0);
+  color: white;
+}
+:is(#slide-navigation-overview, #slide-navigation-jump-dialog)
+  .jump-form
+  :is(input, button):focus-visible {
+  outline: 2px solid var(--slide-blue, #2563a0);
+  outline-offset: 2px;
+}
+:is(#slide-navigation-overview, #slide-navigation-jump-dialog)
+  .jump-form
+  input[aria-invalid="true"] {
+  border-color: var(--slide-rust, #a84319);
+}
+:where(#slide-navigation-overview, #slide-navigation-jump-dialog) .jump-form p {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  max-inline-size: 100%;
+  z-index: 1;
+  margin: 0;
+  padding: 5px 9px;
+  background: #fff8f2;
+  border: 1px solid #d5ae9a;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px #17334d20;
+  font-size: 13px;
+  color: #873612;
+}
+@media print {
+  #slide-navigation-overview,
+  #slide-navigation-jump-dialog {
+    display: none !important;
+  }
+  [data-slide-deck][hidden] {
+    display: block !important;
+  }
+}
+
+#slide-navigation-jump-dialog .jump-search {
+  display: grid;
+  gap: 6px;
+  margin-block-end: 8px;
+  font-weight: 600;
+}
+#slide-navigation-jump-dialog .jump-search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 9px;
+  background: white;
+  color: inherit;
+  border: 1px solid #788e9f;
+  border-radius: 4px;
+  font: inherit;
+}
+#slide-navigation-jump-dialog .jump-search-status {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+#slide-navigation-jump-dialog .jump-search-status:empty { display: none; }
+#slide-navigation-jump-dialog .jump-pages small {
+  display: block;
+  margin-top: 3px;
+  color: #526778;
+  font-weight: 400;
+}
+</style></head><body>
+<svg data-slide-preview-defs id="slide-defs" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#2563a0"/></marker><marker id="step-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#a84319"/></marker><symbol id="handoff-arrows" viewBox="0 0 28 24"><path d="M3 7h21m-5-5 5 5-5 5M25 17H4m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<main data-slide-deck data-slide-behavior="workshop" tabindex="-1"><section id="p1" aria-labelledby="t1" hidden data-cue="今天要把一件事交給 Agent，你會先說清楚哪三件事？"><div class="sheet"><h1 id="t1">團隊合作的 AI 轉型之道</h1>
+<p class="cover-problem"><strong>不同職能</strong>反覆換手，<strong>資訊斷點</strong>帶來<strong>品質落差</strong>。</p>
+<p class="cover-promise">用 AI 打造 Agentic Workflow 把開發串成「一條龍」<br>從源頭解決交棒斷點。</p>
+<p class="cover-method">以 Agentflow 搭配 Workshop 實作，一次學會 AI 時代的高品質團隊協作流程與心法。</p>
+</div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">從需求到上線，一條脈絡走到底</p><h3>口說</h3><ul><li>需求在 PM 手上很清楚。經過設計、開發、測試和維運，每次換手都可能少掉一點脈絡。桌布案例裡，測試 12/12 通過，用戶重新整理後卻看不到自己打過的星號。</li><li>這堂課會用一條龍工作流，讓 Agent 把需求、設計、實作、驗證和部署串起來，拆掉交接的斷點與落差，讓協作再也不掉棒。人把力氣花在關鍵的判斷與決策。</li><li>先想想剛才的星號。如果要把這件事交給 Agent，你要告訴它什麼？等一下再把同樣的做法用在搶票、看行程這些日常任務上。</li></ul></aside></section>
+<section id="agent-brief" aria-labelledby="agent-brief-title" hidden data-cue="除了桌布收藏，今天你最想把哪一件事交給 Agent？">
+<div class="sheet">
+<h1 id="agent-brief-title"><em>目標、限制、驗收條件</em></h1>
+<p class="workshop-lead">Agent 變強大，人類出張嘴就好</p>
+<ul class="workshop-rows">
+<li><strong>目標</strong><span>讓使用者下次打開桌布收藏頁時，找得到打過星的桌布。</span></li>
+<li><strong>限制</strong><span>只支援同一個瀏覽器，不用登入。</span></li>
+<li><strong>驗收條件</strong><span>替一張桌布打星，關掉分頁再開，確認收藏頁仍有這張。</span></li>
+</ul>
+<p class="takeaway">頂尖 Agent 能整理脈絡、規劃步驟。你可以省下提示詞模板和逐步指南，讓 Agentflow 查漏，再由你決定取捨。</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">把你要的結果說清楚，執行方法交給 Agent。</p>
+<h3>口說</h3>
+<p>現在的頂尖大型語言模型（SOTA LLM）已經能支撐很有能力的 Agent。以前常要反覆打磨提示詞、手動整理上下文，還要逐步寫出操作指南。現在這些準備多半可以省下。人先講清楚目標、限制和驗收條件，Agent 就能查資料、規劃步驟，自己動手驗證。搭配 Agentflow，還能依專案紀錄補足脈絡，有關鍵取捨時再來問你。</p>
+<p>以桌布收藏為例，「下次找得到」是使用者的目的，「同一個瀏覽器」界定支援範圍，「關掉分頁再開，還看得到」才是可以親手檢查的結果。至於資料存在哪裡，可以交給 Agent 評估。現在換你想一件今天就想交出去的事。</p>
+</aside>
+</section>
+<section id="agent-anything" aria-labelledby="agent-anything-title" hidden data-cue="如果今天中午開賣，你希望助理先做什麼？">
+<div class="sheet">
+<h1 id="agent-anything-title">Agent can do anything now!</h1>
+<svg class="capability-map" viewBox="0 0 470 305" role="img" aria-label="一個 Agent 從同一份任務說明出發，分別追蹤票券、整理行程和執行測試。">
+<g fill="none" stroke="#2563a0" stroke-width="3" stroke-linejoin="round">
+<path d="M97 152h49q13 0 13-13V72q0-16 16-16h54M97 152h132M97 152h49q13 0 13 13v68q0 16 16 16h54"/>
+</g>
+<g fill="#a84319"><circle cx="159" cy="152" r="6"/><circle cx="229" cy="56" r="4"/><circle cx="229" cy="152" r="4"/><circle cx="229" cy="249" r="4"/></g>
+<rect x="8" y="109" width="90" height="85" rx="15" fill="#17334d"/>
+<g stroke="white" fill="none" stroke-width="3.5" stroke-linecap="round"><rect x="29" y="134" width="48" height="33" rx="6"/><path d="M53 134v-9m-14 24h3m22 0h3m-21 10h14"/></g>
+<circle cx="53" cy="123" r="4" fill="#f2ae79"/>
+<g fill="#eaf2f8"><rect x="240" y="17" width="222" height="78" rx="5"/><rect x="240" y="113" width="222" height="78" rx="5"/><rect x="240" y="210" width="222" height="78" rx="5"/></g>
+<g stroke="#2563a0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M262 42h40v9a5 5 0 0 0 0 10v9h-40v-9a5 5 0 0 0 0-10zM289 46v4m0 6v3m0 6v2"/>
+<rect x="263" y="139" width="37" height="31" rx="3"/><path d="M263 149h37m-29-15v9m20-9v9m-18 15 5 5 10-10"/>
+<rect x="261" y="234" width="41" height="31" rx="3"/><path d="m269 243 6 5-6 5m12 1h10"/>
+</g>
+<g font-size="26" font-weight="650"><text x="318" y="65">追蹤票券</text><text x="318" y="161">整理行程</text><text x="318" y="258">執行測試</text></g>
+</svg>
+<p class="hero-prompt">今天，你最想把哪一件事交給 Agent？</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">先說出想要的結果，再挑一件小事讓 Agent 試。</p>
+<h3>開場提問</h3><p>請大家想想，今天有哪件事一直得自己盯著？指著圖上的三條線，請一位同事選一條，說說期待收到什麼結果。工具能讀哪些資料、能做哪些操作，就從這件小事實際試出來。</p>
+</aside>
+</section>
+<section id="assistant-everyday" aria-labelledby="assistant-everyday-title" hidden data-cue="把同樣的做法帶進辦公室，助理可以先看什麼？">
+<div class="sheet">
+<h1 id="assistant-everyday-title">搶票、搶票、搶票！</h1>
+<div class="assistant-example">
+<h2>從搶票到上班，現在都能把任務交給 Agent。</h2>
+<p>開賣提醒範例：「台北場今天中午 12 點開賣。你要的兩張連號票，每張預算 2,800 元。這裡是主辦公告和官方售票頁。」</p>
+</div>
+<ul class="workshop-rows">
+<li><strong>搶票</strong><span>助理提醒開賣，你到官網排隊、選位、付款。</span></li>
+<li><strong>追星</strong><span>追蹤藝人與主辦單位的官方公告，有加場就通知。</span></li>
+<li><strong>等降價</strong><span>指定商品型號或航班日期，低於預算就附上比價連結。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">交代目標後，助理能定時查詢，條件一到就回報。助理能替你盯消息、比條件，把下一步送到眼前。</p>
+<h3>把等待交給助理</h3>
+<p>假設你想和朋友看台北場，又怕上班錯過開賣。把藝人、場次、張數、預算和主辦單位的公告網址交代清楚。請助理查官方消息，開賣當天提前提醒並附售票連結。若售票平台明確支援授權助理訂票，助理可依預算準備訂單，等你確認場次、票價與張數後再送出。其他平台則由助理提供官方購票頁，你依規則排隊、選位並付款。是否取得票券，要看當時的庫存與訂單結果。</p>
+<p>追星時可以只訂閱加場、直播或簽唱會公告，每則附原文和時間。比價則先說好條件，例如同一型號含運費的總價，或指定日期、含托運行李的來回票價。助理回報符合條件的選項，你再核對庫存或票價。</p>
+</aside>
+</section>
+<section id="assistant-workday" aria-labelledby="assistant-workday-title" hidden data-cue="挑一項待辦，現在就請助理試一次。">
+<div class="sheet">
+<h1 id="assistant-workday-title">今天上班，哪些事請助理先看？</h1>
+<ul class="workshop-rows">
+<li><strong>晨間摘要</strong><span>點出撞期會議，列出今天要回的重要未讀信。</span></li>
+<li><strong>會議紀錄</strong><span>把決議整理成行動清單，每項列出負責人和期限。</span></li>
+<li><strong>帳單與發票</strong><span>整理到期日、待付款金額與缺漏的發票。</span></li>
+<li><strong>競品與產業</strong><span>巡查指定來源，摘要本週變動並附原文。</span></li>
+<li><strong>社群互動</strong><span>整理留言，把待回覆的問題和客訴分開列出。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">選一項每天都要翻找的資訊，先定義你希望助理交回什麼。</p>
+<h3>試讀一份晨間摘要</h3>
+<p>例如「10 點的客戶會議和產品評審撞期。客戶昨晚寄來新版報價，請在會前確認。」請助理附上行事曆和信件連結，你就能決定先回哪封、要調整哪個會議。</p>
+<h3>看得出哪些事還要有人接手</h3>
+<p>把一份會議紀錄轉成「誰、何時前、要交什麼」，沒有講定的欄位標成待確認。追帳時保留發票和帳單來源，付款交由有權限的人確認。</p>
+<p>追蹤競品時列出這次更動與原公告日期。整理社群留言時把同一問題併在一起，保留原文連結，讓負責人先處理急件再決定怎麼回。</p>
+</aside>
+</section>
+<section id="assistant-first-task" aria-labelledby="assistant-first-task-title" hidden data-cue="一個人能請助理幫忙；換成整個團隊，事情通常卡在哪裡？">
+<div class="sheet">
+<h1 id="assistant-first-task-title">挑一個個人助理，今天就試一件事</h1>
+<blockquote class="assistant-brief">「請讀下面的會議紀錄，列出每件待辦的負責人、期限與原文依據。沒提到的標為『待確認』。紀錄如下：……」</blockquote>
+<dl class="assistant-plans">
+<div><dt>Claude Duet</dt><dd>主動彙整行事曆與電子郵件，準備工作摘要</dd></div>
+<div><dt>OpenAI Dots</dt><dd>ChatGPT Plus 每月 20 美元，分批開放</dd></div>
+<div><dt>Grok Bot</dt><dd>Grok Premium 每月 30 美元，內含 Bot</dd></div>
+<div><dt>Meta Muse</dt><dd>台灣已開放，提供免費使用額度</dd></div>
+</dl>
+<p class="assistant-asof">方案與開放情況截至 2026-12-11。</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">每個人挑一個帳號能用的助理，貼上任務和短短兩句會議紀錄，當場核對結果。</p>
+<h3>可以直接貼上的測試資料</h3>
+<p>「小安週五前寄出報價單。下次要補一份時程表。」第一項應有小安、週五和報價單；第二項應保留時程表，負責人與期限都標為待確認。兩項都應附上原句。挑一個你在意的欄位，再請助理調整一次。</p>
+<h3>選工具時看這些條件</h3>
+<p>截至 2026-12-11，請先確認你的帳號能否開啟工具。要設定開賣提醒或讀取行事曆，還要看所選工具是否支援排程、資料連接與通知，再設定所需權限。</p>
+<ul>
+<li>Claude Duet 可以根據連接的行事曆與電子郵件，主動整理待辦和會前摘要。<a href="https://claude.com/resources/articles/claude-duet-waitlist-lifted">Claude Duet 開放說明</a></li>
+<li>OpenAI Dots 分批開放給支援地區、年滿 18 歲的 ChatGPT Plus 用戶。Plus 月費為 20 美元。<a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT Plus 方案與 Dots 資格</a></li>
+<li>Grok Premium 月費為 30 美元，方案包含 Grok Bot。<a href="https://grok.com/pricing">Grok 方案與價格</a></li>
+<li>Meta Muse 於 2026-12-10 開放台灣使用，提供免費額度。<a href="https://www.taisounds.com/news/content/142/314548">太報：Meta Muse 在台開放報導</a></li>
+</ul>
+</aside>
+</section>
+<section id="workshop-pain" aria-labelledby="workshop-pain-title" hidden data-cue="剛才想到的問題，出現在哪個環節？&#10;我們用九個分類一起盤點。"><div class="sheet">
+<h1 id="workshop-pain-title">你是否遇過這些問題？</h1>
+<ul class="workshop-rows">
+<li>規格散落各處，改了好幾輪，誰手上才是最新版？</li>
+<li>PM 等工程師回覆技術細節，PRD 只能先停筆？</li>
+<li>設計師接到 PRD，才發現頁面架構和操作流程已經定死？</li>
+<li>工程師動工才發現規格與現有功能衝突，得重談？</li>
+<li>前面一延誤，QA 時間就被壓縮，最後成了交付瓶頸？</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">跨職能交接時，規格、決策與驗收條件很容易不同步。</p><h3>口說</h3><ul><li>請大家挑一題最常遇到的，想想問題在哪一次交接發生、又在哪一步才被發現。</li><li>問題往往跨了幾個職能。像是規格沒有同步，設計與工程可能各自依不同版本做事，QA 到最後才發現兩邊對成功的理解不同。</li></ul></aside></section>
+<section id="pain-map" aria-labelledby="pain-map-title" hidden>
+<div class="sheet">
+<h1 id="pain-map-title">團隊常見痛點盤點</h1>
+<dl class="pain-map">
+<div><dt>工作階段</dt><dd>需求</dd><dd>設計</dd><dd>工程</dd><dd>驗收</dd><dd>上線/收尾</dd></div>
+<div><dt>職能交接</dt><dd>需求<svg class="handoff-icon" viewBox="0 0 28 24" aria-hidden="true" focusable="false"><use href="#handoff-arrows"/></svg><span class="handoff-word">與</span>設計 (prototype)</dd><dd>設計<svg class="handoff-icon" viewBox="0 0 28 24" aria-hidden="true" focusable="false"><use href="#handoff-arrows"/></svg><span class="handoff-word">與</span>前端</dd><dd>需求<svg class="handoff-icon" viewBox="0 0 28 24" aria-hidden="true" focusable="false"><use href="#handoff-arrows"/></svg><span class="handoff-word">與</span>工程</dd></div>
+<div><dt>貫穿全程</dt><dd>溝通/協作</dd></div>
+</dl>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p>請大家回想最近一次交付。問題最先出現在某個工作階段、兩個職能交接的時候，還是一路都在找人確認資訊？接下來逐類看實際遇到的情況。</p>
+</aside>
+</section>
+<section id="pain-requirements" class="pain-detail" aria-labelledby="pain-requirements-title" hidden>
+<div class="sheet">
+<h1 id="pain-requirements-title">需求</h1>
+<ul class="pain-list pain-dense">
+<li>PRD、spec 與 requirements 要整理成 design.md</li>
+<li>大型 PRD 重點難找，擠壓需求探索時間</li>
+<li>已確認的需求、商業規則與 AI 推測混在一起</li>
+<li>PRD 定稿太晚，有的 sprint 趕工、有的先還技術債</li>
+<li>功能截圖仍要手動補進 PRD</li>
+<li>AI 讓範圍膨脹，邊界情境與方案取捨跟著增加</li>
+<li>企業需求難收斂，快完工才發現功能用不到</li>
+<li>開工漏盤空值、上限、刪除後去向等規則</li>
+<li>Notion 版本差異難查，只能手動比對快照</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 需求
+
+	- PRD/spec/requirements → design.md
+
+  - 大功能的 PRD 篇幅長、核心需求沒凸顯，接手者花大量時間找重點，壓縮需求探索時間。
+
+  - PRD 未區分已確認需求、商業規則與 AI 推測，後手得逐項核對，避免把假設當成開發規格。
+
+  - PRD 定稿跟不上開發節奏，有的 sprint 趕功能，有的只能先處理技術債。
+
+  - PRD 的功能截圖仍要人工補，增加文件製作時間。
+
+  - AI 讓需求容易越包越大，邊界情境跟著增加，實作方案的討論與取捨更耗時。
+
+  - 不同企業的需求難以一次收斂，假設中的需求可能到接近完工才發現用不到，造成跨階段返工。
+
+  - 開工前缺少固定的狀態與規則盤點，空值、上限、自動行為、刪除後去向及不同裝置的行為容易漏定。
+
+  - Notion PRD 的版本差異不易查閱，接手者得比對快照才能知道改了什麼。</pre>
+</aside>
+</section>
+<section id="pain-requirements-design" class="pain-detail" aria-labelledby="pain-requirements-design-title" hidden>
+<div class="sheet">
+<h1 id="pain-requirements-design-title">需求<svg class="handoff-icon" viewBox="0 0 28 24" aria-hidden="true" focusable="false"><use href="#handoff-arrows"/></svg><span class="handoff-word">與</span>設計 (prototype)</h1>
+<ul class="pain-list pain-dense">
+<li>設計師加入時版位已定，暫定解法成了硬需求</li>
+<li>PM 原型偏離線上產品，難分新改動與示意</li>
+<li>PRD 和原型分開更新，連一句文案都會漏改</li>
+<li>輪流改原型卻看不到差異，重新生成還會改掉定案內容</li>
+<li>HTML 原型與 Figma 分離，元件難沿用，跨裝置流程難共編</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 需求 ←→ 設計 (prototype)
+
+  - 設計師介入太晚，PRD 已定下版位或互動做法，暫定解法容易被當成硬需求，使用者情境與商業限制也少了提早檢查的機會。
+
+  - PM 的 POC 或 prototype 偏離線上元件與流程，接手者得辨認哪些是本次改動、哪些應沿用現況、哪些只是示意。
+
+  - PRD 與 prototype 要分開更新，連單句文案或條件都可能漏同步，接手者難以判定依據。
+
+  - PM 與設計師要輪流修改和重看 prototype，缺少可核對的差異，也難發現重新生成時誤改了哪些已確認的內容。
+
+  - HTML 原型與 Figma 工作檔分離時，設計師難以沿用元件、編輯網頁與手機的操作流程，或與 PM 協作。</pre>
+</aside>
+</section>
+<section id="pain-design" class="pain-detail" aria-labelledby="pain-design-title" hidden>
+<div class="sheet">
+<h1 id="pain-design-title">設計</h1>
+<ul class="pain-list pain-dense">
+<li>設計師得補盤遺漏情境，再找 PM 定案</li>
+<li>Wiki 過時，資料結構與系統限制得另問工程師</li>
+<li>元件未統一收錄或共用，連提示框與內距都出現多種版本</li>
+<li>AI 有驗收條件仍漏做空狀態或焦點，事後難查漏在哪一步</li>
+<li>工具設定與流程核准打斷設計，待決問題還得分次回答</li>
+<li>遇到白畫面，缺乏權限與線索分辨環境或功能故障</li>
+<li>畫面正確，卻難判斷 AI 的寫法是否沿用慣例、容易維護</li>
+<li>Figma 只給連結未說明變體選用條件，AI 反覆猜錯</li>
+<li>探索不同方案得重畫各種情境，後續工作只能等稿</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 設計
+
+  - 需求完整度最後落到設計師代為把關，設計師須補盤情境，再找有權定案的 PM 確認。
+
+  - 缺少可靠的現況資料供設計盤點。產品 Wiki 容易過時，後端資料結構、系統邏輯與限制也得另找工程師確認。
+
+  - 設計系統未涵蓋所有現有元件，也未固定收錄新元件，設計和實作也未必共用 Storybook 元件，因此出現重複的 Tooltip 和多種內距。
+
+  - AI 即使有驗收條件仍可能漏作空狀態、字數顏色或彈窗焦點，事後還要追查是規格、實作或驗證的哪一步漏掉。
+
+  - 設計師操作 AI 時常被流程批准、工具設定和工程細節打斷，真正需要決定的產品或設計問題也未必能一次問完。
+
+  - 設計師缺乏 CI、VPN 或本機服務的排查資訊和權限，遇到失敗或白畫面時難判斷是環境故障還是改壞功能。
+
+  - 畫面符合預期也可能藏有複雜、難維護的寫法，設計師難以判斷 AI 是否沿用既有程式與慣例。
+
+  - 一個 Figma frame 有多種元件變體時，只交連結未註明選用條件，AI 容易猜錯並反覆調整。
+
+  - 探索多種設計方案時仍要重複畫畫面和整理各情境，拖長討論，也讓等待設計稿的工作停住。</pre>
+</aside>
+</section>
+<section id="pain-design-frontend" class="pain-detail" aria-labelledby="pain-design-frontend-title" hidden>
+<div class="sheet">
+<h1 id="pain-design-frontend-title">設計<svg class="handoff-icon" viewBox="0 0 28 24" aria-hidden="true" focusable="false"><use href="#handoff-arrows"/></svg><span class="handoff-word">與</span>前端</h1>
+<ul class="pain-list">
+<li>交付格式與依據不一，前端得重新核對版本或補規格圖</li>
+<li>靜態稿看不出操作與狀態切換，前端只能推測</li>
+<li>Figma 元件對不上程式元件，圖示更新難以同步</li>
+<li>定稿後的規格、標註和改動，仍要前端手動追蹤</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 設計 ←→ 前端
+
+  - Figma、Claude Design artifact 與 PRD 缺少統一的交付格式和依據，2B／2C 做法不同，前端要重新確認版本或另補攤平的規格圖。
+
+  - 靜態 Figma 稿難呈現完整的操作流程與狀態切換，前端得從註記推測，或等實作後才能確認。
+
+  - Figma 元件與程式碼元件缺少對應，圖示等設計資產的更新無法直接同步到開發端。
+
+  - 設計定稿後，規格、標註與設計異動缺少順暢的交付與同步方式，前端得手動追蹤哪些資訊需要更新。</pre>
+</aside>
+</section>
+<section id="pain-requirements-engineering" class="pain-detail" aria-labelledby="pain-requirements-engineering-title" hidden>
+<div class="sheet">
+<h1 id="pain-requirements-engineering-title">需求<svg class="handoff-icon" viewBox="0 0 28 24" aria-hidden="true" focusable="false"><use href="#handoff-arrows"/></svg><span class="handoff-word">與</span>工程</h1>
+<ul class="pain-list">
+<li>開工才發現邊界行為沒定，工程師先猜再重做</li>
+<li>太晚查可行性、效能與影響範圍，只好重估改稿</li>
+<li>前端、後端與 Mobile 各自解讀技術方案，變更要再逐組確認</li>
+<li>規格沒指到 Tolgee 文案來源，改了程式仍看不到新文案</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 需求 ←→ 工程
+
+  - 邊界情境和細部行為的缺口常到 PRD 轉規格或動工後才浮現，工程師先做假設，再等答案回頭修改。
+
+  - 技術可行性、效能限制與影響範圍確認太晚，設計或實作到一半才發現做法太複雜，得回找 PM 取捨、重估並改稿。
+
+  - 規格轉成技術方案後，前端、後端與 Mobile 仍要各自讀懂並對齊解讀，規劃改動會增加跨組確認輪次。
+
+  - 文案由 Tolgee 管理，但需求或規格沒清楚指到來源，接手者可能改了程式碼卻看不到文案更新。</pre>
+</aside>
+</section>
+<section id="pain-engineering" class="pain-detail" aria-labelledby="pain-engineering-title" hidden>
+<div class="sheet">
+<h1 id="pain-engineering-title">工程</h1>
+<ul class="pain-list pain-dense">
+<li>AI 自行決定的做法，容易和已核定的規格混淆</li>
+<li>PR 說明逐條列出 commit，埋沒改動目的與架構決策</li>
+<li>審查發現問題，設計師和工程師不確定誰接手修正</li>
+<li>施工中改了程式或規格，另一邊還得花時間補</li>
+<li>開發變快，拆票估點與送審仍耗時，不同 Agent 還會重複檢查</li>
+<li>AI 反覆違反 AGENTS.md，基本問題仍靠人挑出</li>
+<li>審查意見只整理一次，難變成全團隊下次開工的檢查</li>
+<li>從 Claude Chat 換到 Claude Code 得重交脈絡，成果散落兩處</li>
+<li>多個任務同時跑，每次切回都得重拾背景與進度</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 工程
+
+  - AI 代做的決策和已核定的規格不易區分，工程師得回頭查哪些做法有經過確認。
+
+  - AI 的 PR 說明照 commit 逐條列又太長，工程師難以抓到改動目的、重要決策和需要留意的架構。
+
+  - Review 發現問題後，該由設計師操作 AI 修正或由工程師接手，還沒有一致做法。
+
+  - 規格驅動開發在施工中要維持規格與程式碼一致，修改一邊後常要花時間補另一邊。
+
+  - 開發加速後，拆票、估點、自查和送審等既有步驟仍占時間，部分檢查會由不同 Agent 重做。
+
+  - AI 重複違反已寫入 AGENTS.md 的規範，例如匯出無人使用的內容，基本問題仍要靠人工挑出。
+
+  - 過去的 Review 意見只做過一次彙整、規則也僅個人使用，團隊難以把漏寫的規格和反覆出現的問題，持續轉成下次開工前的檢查。
+
+  - 規劃和文件先在 Claude Chat 處理，再打包給 Claude Code，切換時要重新傳遞脈絡，成果也容易散在不同工具。
+
+  - AI 加快開發後容易同時跑多個任務，切回各案時要重新回想背景、做到哪裡及下一步。</pre>
+</aside>
+</section>
+<section id="pain-acceptance" class="pain-detail" aria-labelledby="pain-acceptance-title" hidden>
+<div class="sheet">
+<h1 id="pain-acceptance-title">驗收</h1>
+<ul class="pain-list pain-dense">
+<li>QA 人力跟不上，分支排隊愈久，複測與合併愈難</li>
+<li>交付前自查與端到端測試不足，缺漏留到 QA 才補</li>
+<li>本機模擬和真實 API 有落差，可能誤報，也驗不到真實流程</li>
+<li>成品與設計稿仍靠人工逐項比對，自動檢查成效未定</li>
+<li>衍生測試等 bug 修復，優先序不同就擱置</li>
+<li>首測可估時，修復與重測難估，上線日期也難抓</li>
+<li>人工審查追不上 AI，反覆修基本問題擠壓架構判斷時間</li>
+<li>堆疊式 PR 分層看，容易漏掉跨層影響或重複追問</li>
+<li>審查力道沒隨風險調整，人力耗在可逆的小改動</li>
+<li>提高測試覆蓋率能省多少人力未定，仍需機器、時間與維護</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 驗收
+
+  - 測試速度跟不上開發，QA 人力不足讓功能排隊；大型分支擱置愈久，複測修正時愈難接回脈絡、合併也愈麻煩。
+
+  - AI 交付後，人類仍常查出多項缺漏，各角色在交付前的自查和端到端測試還不夠，問題留到 QA 才往回找人修。
+
+  - 本機的情境切換器可能模擬出與真實 API 不同的回應，造成假 bug，也無法證明真實流程已通過驗收。
+
+  - 設計稿與成品的元件、樣式及互動狀態仍需大量人工比對，自動檢查能否可靠涵蓋這些差異待確認。
+
+  - 衍生測試得等 bug 修好才能繼續，但開發修復的優先序不同，測試和複測容易擱置。
+
+  - QA 能估首次測試和開單時間，卻難預估修復、複測與疑慮功能重測，所以上線時間也難估準。
+
+  - 人工 Code Review 跟不上 AI 產出，工程師還得理解新做法並反覆修正基本問題，擠壓架構與高風險判斷的時間。
+
+  - 堆疊式 PR 雖能分段閱讀，但單看一層難看出跨層影響，也可能在前一層追問後一層已處理的問題。
+
+  - 低風險、可逆的改動與難以回復的決策缺少不同的審查力道，人工注意力容易耗在低風險細節。
+
+  - 提高自動測試覆蓋率可能減少人工介入，但成效未定，測試仍要投入機器、執行時間和維護人力。</pre>
+</aside>
+</section>
+<section id="pain-release" class="pain-detail" aria-labelledby="pain-release-title" hidden>
+<div class="sheet">
+<h1 id="pain-release-title">上線/收尾</h1>
+<ul class="pain-list">
+<li>實作改了卻忘記更新技術文件，Notion 差異還得人工核對</li>
+<li>三週發版一次，需分兩次發布的變更就可能等六週</li>
+<li>從需求到上線驗證都靠人串接，一處變動就打斷整輪交付</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 上線/收尾
+
+  - 實作與技術文件有出入時常忘了補更新，Notion 又不易看差異，得靠人手改並核對。
+
+  - 固定三週一次的發版節奏會拉長多階段上線，例如移除資料庫欄位若要分兩次發布，可能拖到六週。
+
+  - 從需求、規劃、實作、測試到上線驗證仍仰賴人工串接，任一環節變動都會打斷整輪交付。</pre>
+</aside>
+</section>
+<section id="pain-collaboration" class="pain-detail" aria-labelledby="pain-collaboration-title" data-cue="這些痛點看似百百種。&#10;退一步看，可以歸納成三大類。" hidden>
+<div class="sheet">
+<h1 id="pain-collaboration-title">溝通/協作</h1>
+<ul class="pain-list pain-dense">
+<li>資料散在多種工具，靠人同步，差異紀錄外的答覆容易漏掉</li>
+<li>會議結論沒寫回共同文件，交接後才發現各方認知不同</li>
+<li>工具或 Agent 卡住時缺少共同入口，得跨討論串找人回答</li>
+<li>Claude Code 編輯 Notion 程式碼區塊，可能覆蓋既有留言</li>
+<li>流程實驗、設計系統與日常工作搶人，正式功能延後進測</li>
+<li>想每月交付一個大功能，卻不知道時間耗在哪次交接或等待</li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<pre class="pain-original"># 溝通/協作
+
+  - 需求資料散在 Slack、Notion、Figma、Asana、試算表、共用知識庫和 repo，同步靠人發現變動，容易漏掉未出現在 diff 的答覆。
+
+  - 討論或會議的結論未明文寫回共同依據，各角色對同一件事的想像可能不同，交接後才發現理解有落差。
+
+  - 工具或 Agent 卡住時，得靠人找對能回答的角色，缺乏共同入口時，確認答案得在不同工具或討論串來回找人。
+
+  - Claude Code 編輯 Notion 的程式碼區塊時可能覆蓋原有留言，讓討論脈絡遺失。
+
+  - 流程實驗、設計系統整理和日常工作搶同一批人的時間，正式功能可能因此延後進測。
+
+  - 想把從需求到上線縮短到每月完成一個大功能，目前還不清楚哪個交接或等待環節最耗時。</pre>
+</aside>
+</section>
+<section id="p2" aria-labelledby="t2" data-cue="先看三類痛點在日常工作中怎麼發生。" hidden><div class="sheet"><h1 id="t2">痛點三大類</h1><svg class="visual" viewBox="0 0 1280 470" role="img" aria-label="規格分散在不同地點，格式也各不相同。沙漏的瓶頸是審查。三環鐵鍊在第二、第三環間斷開。">
+<g class="team-issue" data-animation="entrance" transform="translate(45 30)">
+<rect x="0" y="0" width="350" height="405" fill="transparent" aria-hidden="true"/>
+<path class="line" stroke-dasharray="7 9" d="M117 82L219 105M127 163L91 126M194 200L241 160"/>
+<g fill="#eaf2f8" stroke="#bacbd8" stroke-width="2">
+  <circle cx="73" cy="78" r="51"/>
+  <path d="M253 44 316 155H190Z" stroke-linejoin="round"/>
+  <rect x="98" y="181" width="111" height="88" rx="4"/>
+</g>
+<path d="M48 69h51M48 87h35M236 114h34M225 133h55M119 206h68M119 224h54M119 242h41" stroke="#2563a0" stroke-width="5" stroke-linecap="round"/>
+<g aria-hidden="true" fill="none" stroke="#a84319" stroke-width="4" stroke-linejoin="round">
+  <circle class="decision-outline" cx="73" cy="78" r="51"/>
+  <path class="decision-outline" d="M253 44 316 155H190Z"/>
+  <rect class="decision-outline" x="98" y="181" width="111" height="88" rx="4"/>
+</g>
+<text x="158" y="342" text-anchor="middle" class="large">規格協作</text><text x="158" y="386" text-anchor="middle" class="small">資訊分散，決策太晚</text>
+</g>
+<g class="team-issue" data-animation="entrance" transform="translate(465 30)" style="--issue-delay:1000ms">
+<rect x="0" y="0" width="350" height="405" fill="transparent" aria-hidden="true"/>
+<path d="M66 39H257C255 94 216 115 175 139Q162 145 175 151C217 175 254 198 257 245H66C69 198 107 176 149 151Q163 145 149 139C106 114 68 94 66 39Z" fill="#f3f8fb" stroke="#2563a0" stroke-width="4"/>
+<path class="review-request" d="M83 72Q122 64 164 72T240 72C226 100 199 113 169 133L162 140L154 133C126 114 97 100 83 72Z" fill="#bf7443"/>
+<path d="M83 232Q109 225 137 214L160 204Q182 212 203 221T240 232Z" fill="#e2ba88"/>
+<path d="M56 33H267M56 250H267" stroke="#2563a0" stroke-width="12" stroke-linecap="round"/>
+<circle cx="162" cy="145" r="20" fill="#fff1df" stroke="#eb620f" stroke-width="4"/>
+<path d="M151 133L157 145 151 157M173 133L167 145 173 157" fill="none" stroke="#eb620f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle class="review-approved" cx="162" cy="166" r="5" fill="#a84319"/>
+<circle cx="162" cy="185" r="3" fill="#bf7443"/>
+<path d="M182 145H224" stroke="#eb620f" stroke-width="3"/>
+<text x="230" y="156" font-size="31" font-weight="700" style="fill:#b5480f">審查</text>
+<text x="165" y="342" text-anchor="middle" class="large">審查瓶頸</text><text x="165" y="386" text-anchor="middle" class="small">開發加速，驗證仍在排隊</text>
+</g>
+<g class="team-issue" data-animation="entrance" transform="translate(895 30)" style="--issue-delay:2190ms">
+<rect x="0" y="0" width="350" height="405" fill="transparent" aria-hidden="true"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="23" y="88" width="111" height="56" rx="28" transform="rotate(-14 79 116)" stroke="#17334d" stroke-width="12"/>
+  <path d="M192 95C188 82 176 75 162 75H132C113 75 99 87 99 103S112 131 130 131H162Q178 131 187 120" stroke="#326784" stroke-width="12"/>
+  <path d="M107 138Q117 134 123 126" stroke="#17334d" stroke-width="12"/>
+  <path d="M43 108Q50 100 58 99M126 88Q137 84 151 84" stroke="#a4bdcf" stroke-width="2.5"/>
+  <path class="handoff-break" d="M191 91l11 7-10 6 9 6-13 14" stroke="#eb620f" stroke-width="8"/>
+  <g class="handoff-fall">
+    <g transform="translate(14 19) rotate(30 260 175)">
+      <path d="M222 151Q230 145 241 145H276C293 145 306 157 306 173S294 201 276 201H240C223 201 209 189 209 173L215 165" stroke="#326784" stroke-width="12"/>
+      <path d="M239 153H272Q287 153 292 165" stroke="#a4bdcf" stroke-width="2.5"/>
+      <path class="handoff-missing" d="M224 148l-13 5 8 7-9 4 3 7" stroke="#eb620f" stroke-width="8"/>
+    </g>
+  </g>
+  <path d="M217 98l10-13M222 116l20-5M218 134l15 8" stroke="#eb620f" stroke-width="5"/>
+</g>
+<text x="160" y="342" text-anchor="middle" class="large">分工交接</text><text x="160" y="386" text-anchor="middle" class="small">反覆換手，決策失去脈絡</text>
+</g>
+</svg><details id="team-cases" class="examples"><summary>展開團隊情境</summary><dl><div><dt>規格協作</dt><dd>缺少可操作原型／工程可行性太晚查</dd></div><div><dt>審查瓶頸</dt><dd>PR 等人工審查／QA 等測試環境</dd></div><div><dt>分工交接</dt><dd>決議留在聊天／舊規格仍在用</dd></div></dl></details></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><h3>三種卡點</h3><ul><li><b>規格協作</b>　PM 答不了技術問題；設計與工程太晚加入；決策散落在 Notion、Slack、Jira 等多處；規格中途改了卻沒同步。</li><li><b>審查瓶頸</b>　當需求整理和開發加快，code review 或 QA 若跟不上，等待就會累積在審查端。</li><li><b>分工交接</b>　沒有單一真相，PM、Designer、Dev、QA、Ops 反覆換手，每次都產生落差。</li><li>先查會讓團隊做錯需求的規格問題，再查交付前排隊的審查和 QA。交接遺漏會放大前兩種問題。</li></ul></aside></section>
+<section id="prd-pain" aria-labelledby="prd-pain-title" hidden data-cue="規格終於定了，接下來是誰在排隊？">
+<div class="sheet">
+<h1 id="prd-pain-title">PRD 協作為什麼會卡住？</h1>
+<ul class="workshop-rows">
+<li><strong>技術靠猜</strong><span>等不到工程回覆，PM 先拍板，動工才發現不可行。</span></li>
+<li><strong>原型沒做</strong><span>PM 從零想畫面與流程太費工，交接時有的畫面很細、有的只剩一句話。</span></li>
+<li><strong>專業到得太晚</strong><span>設計師接手時流程已拍板，工程師進場才看見技術難題。</span></li>
+<li><strong>規格一直來回</strong><span>需求有歧義要反覆追問，資訊散落各處，PRD 也常跟不上開發節奏。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">趁流程和技術選項還能改，先把問題攤開來看。</p>
+<h3>口說</h3>
+<ul>
+<li>假設 PM 要做「桌布打星」，卻不知道程式目前把偏好存在裝置還是帳號。工程師一時抽不出空，PM 先承諾跨裝置同步，開發才發現得新增帳號資料。這就是技術答案來晚了，決策順序也跟著顛倒。</li>
+<li>能操作的原型最適合在此時檢查體驗方向。試一次打星、取消與重新整理，就能討論空狀態、按鈕回饋與流程。如果只靠 PM 憑空描述，做圖費時又容易漏畫，留給下一手的資訊深淺不一。</li>
+<li>同一個決定可能同時散在 Notion、Slack、Jira、Asana 和 Google Meet 紀錄。有人只看到舊結論，有人得重新追問未寫清楚的需求。PRD 若來不及銜接開發，也會出現工程空等或拿半成品先開工的節奏落差。</li>
+</ul>
+</aside>
+</section>
+<section id="review-pain" aria-labelledby="review-pain-title" hidden data-cue="除了等審查，每次換手還丟掉了什麼？">
+<div class="sheet">
+<h1 id="review-pain-title">開發變快，審查開始排隊</h1>
+<ul class="workshop-rows">
+<li><strong>一包太大</strong><span>AI 一次改得太多，人工審查連從哪裡看起都難。</span></li>
+<li><strong>切得太碎</strong><span>堆疊 PR 按順序看，前一個疑問可能要到後一個才有答案。</span></li>
+<li><strong>驗證積壓</strong><span>實作加速，閱讀差異與測試所需的時間卻很難等比例縮短。</span></li>
+<li><strong>QA 被擠到最後</strong><span>前段延誤一次湧進 QA，測出問題還要回頭修、重新驗。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">當實作變快，交付瓶頸會往程式審查與測試移動。</p>
+<h3>口說</h3>
+<ul>
+<li>一份大 PR 讓人難以掌握變更意圖。反過來，AI 開一串粒度太小的堆疊 PR，也可能讓審查者失去全貌。例如第一個 PR 先加狀態，第三個才補回復路徑，逐個看時容易把尚未接上的行為誤判成缺陷。</li>
+<li>看交付時間要從整條流程算。規格澄清、設計確認和程式審查各拖一天，原本分批驗的變更就可能同一天進 QA。QA 來不及測完是一個可見結果，等待早在前幾步就已累積。</li>
+</ul>
+</aside>
+</section>
+<section id="handoff-pain" aria-labelledby="handoff-pain-title" hidden data-cue="怎麼讓下一位接手的同事和 Agent 都找得到完整脈絡？">
+<div class="sheet">
+<h1 id="handoff-pain-title">每交接一次，就可能少一段脈絡</h1>
+<ul class="workshop-rows">
+<li><strong>資訊分散</strong><span>規格、決策和例外各自散在 GitHub、Teams 和電子郵件。</span></li>
+<li><strong>細節掉在交接中</strong><span>PM、設計、工程、QA、維運收到的內容逐站變少。</span></li>
+<li><strong>規格改了幾輪</strong><span>設計稿、程式和測試案例各自跟著不同版本前進。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">把決策與最新規格放在同一處，所有角色才能用同一個版本工作。</p>
+<h3>口說</h3>
+<ul>
+<li>例如 PM 在 Teams 決定取消打星要立即生效，設計稿還保留確認對話框，QA 則從舊郵件拿到另一套預期。每個人都能指出自己的來源，團隊卻沒有共同依據來判斷現在應該怎麼做。</li>
+<li>換手時最容易掉的是決策理由和例外。規格又在開發中來回修改時，光靠逐一通知容易漏人。維運最後看到功能時，也需要能追到這次改了什麼、何時改的，以及怎麼驗證。</li>
+</ul>
+</aside>
+</section>
+<section id="agent-centered" aria-labelledby="agent-centered-title" hidden data-cue="先從桌上的一件工作開始，你會怎麼交給 Agent？">
+<div class="sheet">
+<h1 id="agent-centered-title">以 Agent 為中心的軟體開發流程</h1>
+<ul class="workshop-rows">
+<li><strong>工作留下文字</strong><span>把需求、決策、步驟、執行結果與證據寫成 Markdown。</span></li>
+<li><strong>Agent 讀紀錄接手</strong><span>讀取目前狀態，找出下一步，完成後回寫進度。</span></li>
+<li><strong>人只看需要判斷的事</strong><span>Agent 摘要變更、待決事項與驗收證據。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">把工作脈絡留成 Agent 能直接讀取、更新和接續的紀錄。</p>
+<h3>口說</h3>
+<ul>
+<li>試想昨天討論完一半的工作，今天換人或換 Agent 接。只要規格、決策原因、執行步驟與結果都可從文字找到，就能從上次的狀態繼續。</li>
+<li>例如把規格放在 design.md，執行狀態與驗證證據放在 tracker.md。Agent 根據紀錄先處理可繼續的工作，再把需要人拍板的問題和證據整理成幾行。人也能沿著摘要追查原始紀錄。</li>
+</ul>
+</aside>
+</section>
+<section id="agent-first" aria-labelledby="agent-first-title" hidden data-cue="當每個人都能請 Agent 動手，團隊依哪一份規格對齊？">
+<div class="sheet">
+<h1 id="agent-first-title">凡是想手工做的事，先讓 Agent 試</h1>
+<p class="workshop-lead">把 Claude Desktop 和 Claude Code CLI 當成日常工作中最得力的幫手。</p>
+<div class="tool-pair">
+<article><strong>Claude Desktop</strong><p>交給它一份訪談紀錄，請它整理需求，再標出還要追問的地方。</p></article>
+<article><strong>Claude Code CLI</strong><p>帶它進專案，請它找出相關程式、修改功能，再跑測試。</p></article>
+</div>
+<p class="case-line"><strong>先備妥工具（tools）與技能（skills）。</strong> 想到什麼事，都先交給 Agent 試，再看成果。</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">日常就用 Claude Desktop 或 Claude Code CLI。先備妥工具與技能，再用一次小實驗找出能力的邊界。</p>
+<h3>口說</h3>
+<ul>
+<li>發現自己準備手工整理訪談、畫流程圖、做原型、讀日誌或寫測試時，先把你原本要做的事描述清楚，請 Agent 交出一份可看、可試的結果。</li>
+<li>工具提供能力，例如讀取專案或執行測試；技能提供可重用的做法，例如依團隊格式整理訪談。給 Agent 這次需要的材料和權限，讓它先做一輪。看它完成了哪一段、在哪一步卡住，再決定要補什麼。團隊最容易漏掉的機會，往往在還沒想到可以交付的工作。</li>
+</ul>
+</aside>
+</section>
+<section id="shared-spec" aria-labelledby="shared-spec-title" hidden data-cue="規格共用之後，團隊還需要按票分工嗎？">
+<div class="sheet">
+<h1 id="shared-spec-title">所有職能共用一份 Spec</h1>
+<div class="grid lesson-grid">
+<article><strong>規格是唯一準據</strong><p>需求、取捨和驗收回到同一份規格。</p></article>
+<article><strong>Agent 統整與編輯</strong><p>同步各方意見，用統一格式更新已確認的決策。</p></article>
+<article><strong>Git 保存版本</strong><p>從 GitHub 或 Azure DevOps 讀同一份檔案，查看差異與歷史。</p></article>
+</div>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">Spec 是單一事實來源（Single Source of Truth）。</p>
+<h3>口說</h3>
+<ul>
+<li>PM 提出目標，設計補互動，工程說明限制，QA 加入可驗的例子，維運提供上線條件。每個人可以請 Agent 整理自己帶進來的資訊，最後回到同一份 Spec 確認。</li>
+<li>Agent 可以合併重複意見、指出矛盾、用固定欄位整理變更。遇到分歧時，請決策者定案後再更新規格。Git 保留版本與差異，下一位接手者可以直接確認最新決定和理由。</li>
+</ul>
+</aside>
+</section>
+<section id="engineering-task-force" aria-labelledby="engineering-task-force-title" hidden data-cue="一個小隊帶完整需求，實作週期會怎麼變？">
+<div class="sheet">
+<h1 id="engineering-task-force-title">Agentic Coding 時代的軟體工程新樣態</h1>
+<div class="team-shift">
+<article><h2>大型團隊按票分工</h2><p>排 Sprint、估點、切票，再分工實作。每張票發 PR，排隊等人工審查。</p></article>
+<article><h2>精實小隊對成果負責</h2><p>大型團隊可拆成多個跨職能小隊（task force）。每隊帶 Agent 把一個需求從規格做到驗收。</p></article>
+</div>
+<p class="case-line">在這種小隊裡，Agent 拆解任務、實作並自動驗證；人決定範圍、取捨與高風險變更。</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">團隊可以依交付成果分成精實小隊，讓每一隊都有能力把需求帶到驗收。</p>
+<h3>用桌布收藏說明</h3><p>傳統做法可能在 Scrum 的 Sprint 裡切出介面、儲存與測試三張票，估點後分派，最後靠多份 PR 和人工 review 對齊。這裡提出另一種組隊方式：讓熟悉產品、設計與工程的人組成一個小隊，把「重整後仍能找到收藏」整包交給 Agent，再一起驗收。</p><p>這個模型可省去為了分工而切票、逐票發 PR 的負擔。團隊仍可保留有用的 Sprint 節奏、PR 紀錄，以及高風險或政策要求的人工簽核。</p>
+</aside>
+</section>
+<section id="fast-cycle" aria-labelledby="fast-cycle-title" hidden>
+<div class="sheet">
+<h1 id="fast-cycle-title">實作週期縮短，分工也要改</h1>
+<div class="grid lesson-grid">
+<article><strong>整個需求交給 Agent</strong><p>由 Agent 規劃、拆解、執行、測試和修復。</p></article>
+<article><strong>小改動可能 20 分鐘</strong><p>同一輪就能看到成果，立刻試用和回饋。</p></article>
+<article><strong>交付節奏重新安排</strong><p>可快速驗收的改動有機會一天發布多次。</p></article>
+</div>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">以一次可驗收的結果安排協作，縮短人和 Agent 的往返。</p>
+<h3>口說</h3>
+<ul>
+<li>以往要先估點、拆票、分派，再等兩週 Sprint 才看到一批成果。現在，同一個內聚需求可以整包交給 Agent 讀規格，讓它依相依關係安排任務並處理測試失敗。</li>
+<li>範圍清楚的小改動，實作可能在 20 分鐘完成。當團隊在一天內有機會驗收並發布多次，就能依實際交付重新評估估點、切票和 Sprint 的用途。20 分鐘是工作情境的示例，會隨改動與驗證範圍變動。</li>
+</ul>
+</aside>
+</section>
+<section id="wish-accept" aria-labelledby="wish-accept-title" hidden>
+<div class="sheet">
+<h1 id="wish-accept-title">人的重心移到許願與驗收</h1>
+<div class="grid lesson-grid">
+<article><strong>許願</strong><p>在 design.md 說清楚目標、限制與驗收條件。</p></article>
+<article><strong>實作</strong><p>把規格交給 Agent，由它選擇實作步驟。</p></article>
+<article><strong>驗收</strong><p>依同一份規格檢查成果、證據與實際體驗。</p></article>
+</div>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">把最多心力投在 design.md 裡那些會改變交付結果的決策。</p>
+<h3>口說</h3>
+<ul>
+<li>以桌布打星為例，目標是讓使用者能快速找回喜愛的桌布，限制是先支援同一瀏覽器，驗收則寫成「打星後重新整理，該桌布仍出現在收藏清單」。這三項會決定 Agent 做出的功能和你要怎麼驗。</li>
+<li>如果 Agent 完成了錯的目標，執行越快就越早需要重做。規格模糊也是往返提問、反覆修改與驗收爭議的重要原因。把這些分歧提前寫進 design.md，比逐步指定程式怎麼寫更值得花時間。</li>
+</ul>
+</aside>
+</section>
+<section id="feedback-loop" aria-labelledby="feedback-loop-title" hidden>
+<div class="sheet">
+<h1 id="feedback-loop-title">讓回饋跟得上 30 分鐘的工作節奏</h1>
+<ul class="workshop-rows">
+<li><strong>一輪拿到成果</strong><span>寫清楚目標，請 Agent 動手，驗完就能開下一輪。</span></li>
+<li><strong>縮短等待</strong><span>找出等回覆、等交接、等排程的步驟，逐一縮短。</span></li>
+<li><strong>重新定義一條龍</strong><span>一人可走完全程，多人也能圍繞同一份工作持續加入。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">用一輪能完成的回饋週期，找出打斷交付的等待。</p>
+<h3>口說</h3>
+<ul>
+<li>在講者的工作方式裡，一輪大約以 30 分鐘為單位。Agent 用一段時間實作與驗證，人接著試用、給回饋或確認下一個取捨。記下每一次停住的原因，就能看出哪個交接最值得先改。</li>
+<li>如果測試跑得快，成果卻要等兩天才能請到驗收者，改善的重點就在這個等待。一條龍可以由一個人帶完，也可以是設計師、工程師和 QA 按需要加入同一份工作，維持同一套目標和證據。</li>
+</ul>
+</aside>
+</section>
+<section id="more-ambition" aria-labelledby="more-ambition-title" hidden>
+<div class="sheet">
+<h1 id="more-ambition-title">把省下的實作力氣用在更大的目標</h1>
+<p class="closing-action">一個人可以走得更遠</p>
+<p class="closing-line">原本需要十人接力的實作，現在可能由一人帶 Agent 完成。</p>
+<p class="closing-line"><strong>十個人可以想得更深</strong>。其他人能把專業投入許願、試用和驗收。</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">團隊的野心可以隨著交付速度擴大。</p>
+<h3>口說</h3>
+<ul>
+<li>十人與一人是情境對照。原本十個人才能把一個功能的設計、實作、測試與上線串完。若一個人帶 Agent 能跑完一輪，其他同事就能共同探索更多產品假設、補足不同使用情境，或提早驗出值得修改的地方。</li>
+<li>例如同一天下午，團隊可以試兩種互動原型，分別請客戶、設計與 QA 提供回饋。原本用在等待實作的時間，就能用來提高許願與驗收的品質。</li>
+</ul>
+</aside>
+</section>
+<section id="agent-review" aria-labelledby="agent-review-title" hidden>
+<div class="sheet">
+<h1 id="agent-review-title">讓 Agent 自動審查與測試</h1>
+<ul class="workshop-rows">
+<li><strong>有限狀態機（FSM）</strong><span>用模型產生操作序列，對照 Model-based Testing 的預期結果。</span></li>
+<li><strong>性質測試</strong><span>用大量輸入檢查始終要成立的規則。</span></li>
+<li><strong>突變測試</strong><span>故意改壞程式，檢查測試能否抓到。</span></li>
+<li><strong>形式化驗證</strong><span>用 TLA+ 檢查模型行為，或用 Lean 驗證形式化證明。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">把難以靠肉眼追完整的錯誤，轉成可重跑的驗證。</p>
+<h3>口說</h3>
+<ul>
+<li>例如收藏功能有未收藏與已收藏狀態。Agent 可以用有限狀態機產生打星、取消、重新整理等操作序列，再把產品行為和模型預期逐步比對，找出人容易跳過的組合。</li>
+<li>性質測試可檢查「同一張桌布最多出現在清單一次」。突變測試可暫時移除去重邏輯，確認原有測試會失敗。兩者一起用能找出難以從程式差異肉眼察覺的問題，也能找出測試本身的盲點。</li>
+<li>TLA+ 的模型檢查可用來探索指定模型內的狀態及行為，Lean 可核對形式化陳述的證明。Agent 能執行這些檢查並整理反例。驗收時要看它驗了哪個性質、模型涵蓋什麼，以及真實實作如何跟模型對照。</li>
+</ul>
+<h3>延伸閱讀</h3>
+<ul>
+<li><a href="https://hypothesis.readthedocs.io/en/latest/stateful.html">Hypothesis｜狀態式測試</a></li>
+<li><a href="https://stryker-mutator.io/docs/">Stryker｜突變測試</a></li>
+<li><a href="https://lamport.azurewebsites.net/tla/high-level-view.html">Leslie Lamport｜TLA+ 概覽</a></li>
+<li><a href="https://lean-lang.org/about/">Lean｜語言與證明助理</a></li>
+</ul>
+</aside>
+</section>
+<section id="diagnose-errors" aria-labelledby="diagnose-errors-title" hidden>
+<div class="sheet">
+<h1 id="diagnose-errors-title">我現在幾乎不讀程式碼，也不再手寫</h1>
+<ul class="workshop-rows">
+<li><strong>做錯方向</strong><span>回查許願時的 Spec，找出未確認的目標或取捨。</span></li>
+<li><strong>漏做規格</strong><span>用實作與證據核對 tracker.md，查明完成紀錄是否失實。</span></li>
+<li><strong>程式寫錯</strong><span>回看已執行的驗證，補上能抓到問題的測試再修復。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">先找出問題在哪一層漏掉，再請 Agent 修正並重驗。</p>
+<h3>口說</h3>
+<ul>
+<li>講者的日常做法是先看成果與驗證證據。比如收藏頁做成跨裝置同步，先翻 Spec 看是不是當初許願就說錯了。若規格要求重新整理後保留，而 Agent 把這項標為完成，就拿實際結果核對 tracker.md 所引用的測試或操作紀錄。</li>
+<li>如果實作確實出錯，再追溯審查時跑過哪些測試、當時為何沒抓到。先補一個能重現錯誤的測試，再讓 Agent 修復並重跑。小問題可能 10 分鐘完成修正與重新發布，前提是驗證和發布流程都能快速接續。</li>
+</ul>
+</aside>
+</section>
+<section id="code-understanding" aria-labelledby="code-understanding-title" hidden>
+<div class="sheet">
+<h1 id="code-understanding-title">需要理解程式時，請 Agent 畫給你看</h1>
+<div class="grid lesson-grid">
+<article><strong>圈定問題</strong><p>指定功能、模組、區塊或一段使用流程。</p></article>
+<article><strong>建立心智模型</strong><p>把狀態、資料流與模組責任畫成圖。</p></article>
+<article><strong>回到程式與測試</strong><p>用檔案位置和案例核對關鍵路徑。</p></article>
+</div>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">在需要判斷時掌握相關程式的運作方式。</p>
+<h3>口說</h3>
+<ul>
+<li>例如遇到「重新整理後星號消失」，可以請 Agent 從按鈕一路畫到儲存和重新載入，標清楚誰寫入、誰讀回、哪裡可能失敗，並附上對應的程式位置和測試。</li>
+<li>團隊需要能在當下查清指定區塊、理解設計決策並核對結果。星期一的「Agentic Coding 工程審查與驗證自動化之道」會示範程式審查、驗證與追查的具體做法。</li>
+</ul>
+</aside>
+</section>
+<section id="pm-role" aria-labelledby="pm-role-title" hidden data-cue="把這些判斷帶進團隊，從規劃到維運，各階段需要哪些職能？">
+<div class="sheet">
+<h1 id="pm-role-title">PM 的判斷更重要了</h1>
+<ul class="workshop-rows">
+<li><strong>選對值得做的事</strong><span>整理原始需求、排取捨、找出最大的產品價值。</span></li>
+<li><strong>把想法直接做出來</strong><span>請 Agent 先做原型與實作，PM 當場試做和驗收。</span></li>
+<li><strong>把設計與工程拉進來</strong><span>請專業同事及早檢查體驗、可行性與工程品質。</span></li>
+<li><strong>每個角色都多懂一些產品</strong><span>往自己職能的上、下游延伸，練習共同許願與驗收。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">以產品判斷為核心，用 Agent 串起設計、工程與驗收。</p>
+<h3>口說</h3>
+<ul>
+<li>PM 掌握原始問題、值得投入的方向和應該排除的範圍。以前寫完規格往往只能等設計與工程，現在能先請 Agent 做出可操作的原型，甚至把範圍清楚的功能推到可驗收。</li>
+<li>PM 可以用原型直接碰到使用上的問題，設計師能判斷互動品質，工程師能提早看見架構與維護代價。三方圍繞同一份規格一起做決策，才有機會兼顧速度和品質。</li>
+<li>未來每個職能都可以多練習 PM 的能力。工程師回頭問使用者為什麼需要這個功能，設計師和 QA 也能一起定義成功情境，再透過 Agent 落到同一份規格上。</li>
+</ul>
+<p>我們把視角拉到整個團隊，看五種職能在五個階段各能貢獻什麼。</p></aside>
+</section>
+<section id="p3" aria-labelledby="t3" data-cue="既然大家都有參與，&#10;人的注意力該放在哪裡？" hidden><div class="sheet"><h1 id="t3">一條龍 ＝ 五階段 × 五職能</h1><svg class="visual" viewBox="0 65 1280 300" role="img" aria-label="上排為規劃、設計、工程、測試、維運。一支與下排共用淡藍色的向上箭頭，由五種職能一起指向上方的五個階段。橘色邊框沿著箭頭與下排職能區的共同外緣，將兩者連成一體。">
+<g aria-hidden="true">
+  <path d="M308 118H347" class="flow"/>
+  <path d="M515 118H554" class="flow"/>
+  <path d="M722 118H761" class="flow"/>
+  <path d="M929 118H968" class="flow"/>
+</g>
+<g text-anchor="middle" font-size="33" font-weight="650">
+<rect x="148" y="79" width="158" height="79" rx="37" fill="#eaf2f8" stroke="#2563a0" stroke-width="3"/><text x="227" y="130">規劃</text>
+<rect x="355" y="79" width="158" height="79" rx="37" fill="#eaf2f8" stroke="#2563a0" stroke-width="3"/><text x="434" y="130">設計</text>
+<rect x="562" y="79" width="158" height="79" rx="37" fill="#eaf2f8" stroke="#2563a0" stroke-width="3"/><text x="641" y="130">工程</text>
+<rect x="769" y="79" width="158" height="79" rx="37" fill="#eaf2f8" stroke="#2563a0" stroke-width="3"/><text x="848" y="130">測試</text>
+<rect x="976" y="79" width="158" height="79" rx="37" fill="#eaf2f8" stroke="#2563a0" stroke-width="3"/><text x="1055" y="130">維運</text>
+</g>
+<path class="role-arrow" fill="#eaf2f8" stroke="#eb620f" stroke-width="3" stroke-linejoin="round" d="M143 304H552.67V259H491L641 184L791 259H729.33V304H1137a8 8 0 0 1 8 8v39a8 8 0 0 1-8 8H143a8 8 0 0 1-8-8v-39a8 8 0 0 1 8-8Z" aria-hidden="true"/>
+<g text-anchor="middle" font-size="27"><text x="227" y="341">PM</text><text x="434" y="341">Designer</text><text x="641" y="341">Developer</text><text x="848" y="341">QA</text><text x="1055" y="341">Ops</text></g></svg><p class="case-line">QA 在規劃時就能問：怎樣證明打星真的存下來？</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><h3>階段與職能</h3><ul><li>上排是五個階段，下排的五種職能可共同參與每個階段。QA 在規劃就能提出驗證方式，PM 到上線也找得到原始決定。</li><li><b>用廚房出餐比喻</b>　煎牛排、放薯泥、淋肉汁、擦盤子，全部到位才出餐。</li></ul><h3>找出缺席的角色</h3><ul><li>痛點多半出在「該參與的人沒有在該參與的階段出現」。</li></ul></aside></section>
+<section id="p4" aria-labelledby="t4" data-cue="靠三份文件貫穿這三步" hidden><div class="sheet"><h1 id="t4">Agentic Coding 開發核心三步驟</h1><svg class="visual" viewBox="0 0 1280 470" role="img" aria-label="許願：訪談與分工，定義目標、驗收、測試與邊界。監工：透過 devlog、tracker 與即時訊息掌握進度。驗收：測試通過、瀏覽器實際試用，必要時深度審查。">
+<path d="M280 170H490" class="flow"/><path d="M780 170H990" class="flow"/>
+<g font-size="72" font-weight="650"><text x="45" y="195">許願</text><text x="540" y="195">監工</text><text x="1030" y="195">驗收</text></g>
+<g class="label"><text x="45" y="283">說清楚要什麼</text><text x="540" y="283">看進度訊號</text><text x="1030" y="283">確認做對了</text></g>
+<g class="small"><text x="45" y="329">多輪訪談、多人分工</text><text x="45" y="365">目標、邊界、驗收與測試</text><text x="540" y="329">devlog · tracker</text><text x="540" y="365">即時訊息與工作紀錄</text><text x="1030" y="329">測試＋實際操作</text><text x="1030" y="365">必要時 deep-review</text></g>
+</svg></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><h3>三個介入時機</h3><ul><li><b>許願</b>　開工前把目標、驗收條件、測試方式、邊界寫清楚。</li><li><b>監工</b>　只看重點進展，需要做決定時才介入。</li><li><b>驗收</b>　依風險決定要看多深。</li></ul><h3>從許願開始審查</h3><ul><li>審查從許願就開始。先查 design.md 的 invariants、驗收條件（AC）與驗證方式，監工時確認 tracker.md 的任務逐一完成，到驗收時再對照需求、測試證據與實際操作結果。</li></ul></aside></section>
+<section id="p5" aria-labelledby="t5" data-cue="團隊要如何應用這三份文件，&#10;資訊才不會散掉？" hidden><div class="sheet"><h1 id="t5">Agentic Workflow 只需三文件</h1><svg class="visual" viewBox="0 0 1280 470" role="img" aria-label="design.md 保存任務規劃，回答要做什麼；tracker.md 保存工作清單，回答做到哪裡；devlog.md 保存開發歷程，回答如何走到這裡。">
+<path d="M385 160H455M825 160H895" class="line"/>
+<g fill="#eaf2f8"><path d="M35 30H315L375 90V295H35Z"/><path d="M465 30H745L805 90V295H465Z"/><path d="M895 30H1175L1235 90V295H895Z"/></g><g fill="none" stroke="#bacbd8" stroke-width="2"><path d="M315 30v60h60M745 30v60h60M1175 30v60h60"/></g>
+<g class="code" font-size="34" font-weight="600"><text x="69" y="145">design.md</text><text x="499" y="145">tracker.md</text><text x="929" y="145">devlog.md</text></g><g class="label"><text x="69" y="210">任務規劃</text><text x="499" y="210">工作清單</text><text x="929" y="210">開發歷程</text></g>
+<g style="font-size:24px;font-weight:600" text-anchor="middle"><text x="205" y="374">要做什麼、怎樣算做對</text><text x="635" y="374">做到哪、下一步</text><text x="1065" y="374">發生了什麼、卡在哪、誰決定了什麼</text></g>
+</svg><p class="case-line">遇到卡點或要追查誰做了決定，回到 devlog.md。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><h3>文件分工</h3><ul><li>三份文件依使用時機排序。</li><li>design.md 集中收錄 PRD、規格與需求，是團隊共用的實作依據。</li><li>tracker 是任務狀態的唯一來源，不要另外開第二份。</li></ul><h3>訪談留在哪裡</h3><ul><li>spec-out 訪談時提出的問題與回答，記錄在 devlog。</li></ul></aside></section>
+<section id="p6" aria-labelledby="t6" data-cue="進入第一步，許願。" hidden><div class="sheet"><h1 id="t6">Agentic Workflow 兩大成功關鍵</h1><div class="grid">
+          <article>
+            <strong>Single source of truth</strong>
+            <p>透過雲端分享同一份 design.md，例如放在 GitHub。</p>
+          </article>
+          <article>
+            <strong>分散式、非同步協作</strong>
+            <p>各職能分頭作業，所有規格變更都寫回雲端共享的 design.md。</p>
+          </article>
+        </div><p class="takeaway">團隊共用一份任務規格。不同職能可以在不同時間接手，依據的都是同一份 design.md。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">團隊共用一份任務規格。不同職能可以在不同時間接手，依據的都是同一份 design.md。</p><h3>共用同一份紀錄</h3><ul><li>每位成員都從雲端共享的 design.md 查這次任務的最新規格。</li></ul><h3>誰負責決定</h3><ul><li><b>PM</b>　產品範圍</li><li><b>Designer</b>　互動與狀態</li><li><b>Developer</b>　技術契約</li><li><b>QA</b>　怎樣才算證明</li><li><b>Ops</b>　上線與回復</li></ul><h3>何時算定案</h3><ul><li>聊天室裡的一句話不算決定。由負責人確認後，把規格變更寫回同一份 design.md，下一位接手的人就能讀到。</li><li>沉默不等於同意。</li></ul></aside></section>
+<section id="p7" aria-labelledby="t7" data-cue="先從 PM 蒐集到的原始需求開始。" hidden><div class="sheet"><h1 id="t7">A. <em>許願</em>六步驟</h1><svg class="visual" viewBox="0 0 1280 470" role="img" aria-label="線性六步驟：原始需求，訪談與探勘，產品分析，技術分析，設計分析，最後整理 design.md 與 tracker.md。依序完成每一步，最後形成可供實作的設計與任務清單。">
+<path d="M80 85H1190" class="flow"/>
+<g fill="#fff" stroke="#2563a0" stroke-width="3"><circle cx="70" cy="85" r="30"/><circle cx="290" cy="85" r="30"/><circle cx="510" cy="85" r="30"/><circle cx="730" cy="85" r="30"/><circle cx="950" cy="85" r="30"/><circle cx="1170" cy="85" r="30" fill="#2563a0"/></g>
+<g font-size="27" text-anchor="middle"><text x="70" y="95">1</text><text x="290" y="95">2</text><text x="510" y="95">3</text><text x="730" y="95">4</text><text x="950" y="95">5</text><text x="1170" y="95" class="white">6</text></g>
+<g class="label" text-anchor="middle"><text x="70" y="160">原始需求</text><text x="290" y="160">需求探勘</text><text x="510" y="160">產品分析</text><text x="730" y="160">技術分析</text><text x="950" y="160">設計分析</text><text x="1170" y="160">定稿交接</text></g>
+<g class="small" text-anchor="middle"><text x="70" y="206">來源與限制</text><text x="290" y="206">多輪訪談需求</text><text x="510" y="206">功能與規則</text><text x="730" y="206">實作與契約</text><text x="950" y="206">流程與原型</text><text x="1170" y="206">整合所有決策</text><text x="70" y="241" font-size="19">raw-input.md</text><text x="290" y="241">初探程式碼庫</text><text x="510" y="241">Product</text><text x="730" y="241">Tech</text><text x="950" y="241">Art</text></g>
+
+<path d="M1170 266V308H640V330" class="flow"/><rect x="210" y="335" width="860" height="98" fill="#eaf2f8" rx="4"/>
+<text x="260" y="377" class="label code">design.md</text><text x="260" y="411" class="small">單一事實來源：產品完整細節</text><path d="M715 354v60" class="line"/><text x="755" y="377" class="label code">tracker.md</text><text x="755" y="411" class="small">執行順序與進度</text>
+</svg><details id="wallpaper-case" class="examples"><summary>展開桌布案例</summary><dl><div><dt>① 原始需求</dt><dd>raw-input.md：重新整理後仍保留打星。</dd></div><div><dt>② 多輪訪談</dt><dd>本次只支援同一瀏覽器設定檔。</dd></div><div><dt>③ Product</dt><dd>定義範圍與產品規則。</dd></div><div><dt>④ Tech</dt><dd>決定儲存與失敗處理契約。</dd></div><div><dt>⑤ Art</dt><dd>畫出空清單、儲存中、成功與失敗。</dd></div><div><dt>⑥ 交接</dt><dd>design.md ＋ tracker.md。確認授權後開工。</dd></div></dl></details><p class="takeaway">每一步完成再往下。最終由 design.md 提供實作所需的完整產品規格。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">每一步完成再往下。最終由 design.md 提供實作所需的完整產品規格。</p><h3>從需求開始</h3><ul><li>在 Agentflow 用 spec-out 跑這一段。</li><li>流程從 raw-input.md 開始，至少做一輪訪談。</li><li>程式庫查得到的事，Agent 自己查；只有該由人決定的事才來問人。</li></ul><h3>依序完成六步</h3><ul><li><b>步驟之間有依賴</b>　目標沒釐清，Tech 分析就沒有意義。</li><li><b>Art</b>　如果發現規格漏寫一種狀態，先補齊受影響的決定，再進入定稿。</li><li>訪談時根據未解決的互動問題，決定是否製作原型及所需的細緻程度。</li></ul><h3>交接與示範指令</h3><ul><li>spec-out 用來準備規格。確認本次實作已有授權和必要的核准，再開始施工。</li><li><b>示範指令</b><br><code>spec-out 已下載圖片頁加入「打星」，重新整理後保留，範圍只限同一瀏覽器設定檔</code></li><li><b>開工授權的範例</b><br><code>design.md 已核准，請依 tracker.md 開始實作</code></li></ul></aside></section>
+<section id="wish-raw" aria-labelledby="t-wish-raw" data-cue="有了原始需求，&#10;接著請 Agent 問清楚範圍。" hidden><div class="sheet"><h1 id="t-wish-raw">1. 原始需求蒐集</h1><div class="grid lesson-grid"><article><strong>蒐集各方需求</strong><p>許願池、Asana 客戶開票、口頭交辦與會議</p></article><article><strong>補上已知條件</strong><p>PM 記下使用者、限制、期望與尚未確認的問題</p></article><article><strong>raw-input.md</strong><p>已下載圖片要能打星，重整後還要保留</p></article></div><p class="takeaway">先留下原始需求和已知限制，讓訪談從同一份資料開始。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">先留下原始需求和已知限制，讓訪談從同一份資料開始。</p><h3>口說</h3><ul><li>請 PM 把不同管道收到的需求和背景放進同一份 raw-input.md。帶上原話、已知限制與要求，讓 Agent 能追溯來源。</li><li>桌布案例先記下使用者想在重整後找到原本打過星號的圖片。跨裝置是否也有效，留待訪談確認。</li></ul></aside></section>
+<section id="wish-interview" aria-labelledby="t-wish-interview" data-cue="步驟 3 到 5 由不同角色主導。
+看看他們各自決定什麼。" hidden><div class="sheet"><h1 id="t-wish-interview">2. 多輪訪談與初步探勘</h1><div class="grid lesson-grid"><article><strong>Agent 訪談 PM</strong><p>同一設定檔？跨裝置？哪些狀況要驗？</p></article><article><strong>先盤點既有功能</strong><p>確認「已下載圖片」頁與圖片清單已存在</p></article><article><strong>本輪確認</strong><p>同一瀏覽器設定檔內保留，跨裝置同步留待後續</p></article></div><p class="takeaway">訪談先釐清使用情境與邊界，初探先確認既有能力。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">訪談先釐清使用情境與邊界，初探先確認既有能力。</p><h3>口說</h3><ul><li>Agent 根據 raw-input.md 問多輪，每輪用答覆縮小範圍，請 PM 確認產品決定。</li><li>此時先看程式庫有哪些頁面、功能與資料，幫助我們問對問題。逐段追寫入路徑與決定實作方式留給 Tech。</li></ul></aside></section>
+<section id="wish-product" aria-labelledby="t-wish-product" data-cue="如果「誰能取消訂單」還沒有定案，怎麼請 Agent 問清楚？" hidden><div class="sheet"><h1 id="t-wish-product">3. Product 功能性分析</h1><div class="grid lesson-grid"><article><strong>用戶旅程</strong><p>開啟已下載圖片 → 打星 → 重新整理 → 看到保留結果</p></article><article><strong>生命週期與設定</strong><p>新增、取消、重新載入。範圍限同一瀏覽器設定檔</p></article><article><strong>範圍與驗收</strong><p>帳號與雲端同步留待後續。列出成功、空清單與失敗</p></article></div><p class="takeaway">Product 說清楚要做什麼、適用哪些情境、怎樣算完成。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">Product 說清楚要做什麼、適用哪些情境、怎樣算完成。</p><h3>口說</h3><ul><li>PM 與 Agent 把訪談結論整理成可追蹤的功能列表。沿使用者旅程列出功能、狀態變化、設定涵蓋、範圍、限制與待確認問題。</li><li>QA 可以在這裡把「記住星號」變成可重現的驗收情境。把成果收在 design.md 的 ## Product。</li></ul><p>換成訂單取消，光是一句「可以取消」就可能有好幾種解讀。我們用一個 Agentflow 指令把問題問清楚。</p></aside></section>
+<section id="go-hunt" aria-labelledby="go-hunt-title" hidden data-cue="規則談妥了，接下來怎麼查現有程式能不能做到？">
+<div class="sheet">
+<h1 id="go-hunt-title">Agentflow 指令 <em>go-hunt</em></h1>
+<h2 class="command-purpose">釐清「訂單可以取消」的意思</h2>
+<ul class="workshop-rows">
+<li><strong>查現況</strong><span>Agent 先查既有規則，再問需求擁有者：誰能取消？出貨後還能取消嗎？</span></li>
+<li><strong>做決定</strong><span>看選項與後果，至少用一輪問答確認或修正。</span></li>
+<li><strong>留下紀錄</strong><span>接著寫規格時，把決策和待確認事項寫回同一份 design.md 草稿。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<h3>口說</h3>
+<p class="note-takeaway">go-hunt 釐清需求</p>
+<p><code>go-hunt 讀 raw-input.md，幫我釐清訂單取消的對象、允許取消的時點、失敗時的體驗與成功條件。先做需求探索。</code></p>
+<h3>何時用。</h3>
+<p>手上有客戶需求、工單或粗略點子，還需要弄清楚什麼情境應該發生什麼事。</p>
+<p>代理先查專案已有的答案，再以相互銜接的問答釐清重要取捨，提供選項、後果和建議。</p>
+<p>明確啟用至少要有一輪由需求擁有者確認或修正。</p>
+<p>平常一輪約 1–3 題，題數可依問題調整。</p>
+<h3>會留下什麼。</h3>
+<p>續做功能規格時，把原始需求、來源版本、釐清後的需求、決策與尚待釐清事項存進同一份 DRAFT <code>design.md</code>，並連回 devlog 問答。</p>
+<p>若只做獨立訪談，或設定禁止建設計，先沿用既有需求契約，沒有才用 <code>probe-report.md</code>。</p>
+<p>到需求足以交接就停，下一步由使用者指定。</p>
+<p>規則談妥了，接下來怎麼查現有程式能不能做到？</p>
+</aside>
+</section>
+<section id="wish-tech" aria-labelledby="t-wish-tech" data-cue="接下來讓使用者能點、&#10;能看懂每個狀態。" hidden><div class="sheet"><h1 id="t-wish-tech">4. Tech 分析</h1><div class="grid lesson-grid"><article><strong>用 codewalk 對照 Product</strong><p>沿卡片點按 → 儲存 → 重載讀取，對照每項需求</p></article><article><strong>找出潛在問題</strong><p>圖片 ID 穩定嗎？重整後讀得到嗎？寫入失敗怎麼辦？</p></article><article><strong>定下技術契約</strong><p>用穩定的圖片 ID 儲存，確認寫入成功才顯示已打星</p></article></div><p class="takeaway">Tech 把可行性、風險與可驗證的技術契約寫進規格。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">Tech 把可行性、風險與可驗證的技術契約寫進規格。</p><h3>口說</h3><ul><li>Developer 和 Agent 用 codewalk 找到入口、資料和依賴，拿 Product 的用戶旅程與驗收情境逐一對照。再找不一致的 ID、載入時序或失敗時 UI 誤顯成功等問題。</li><li>需要時用小型探勘確認瀏覽器同一設定檔的儲存行為。寫明實作方式、風險、資料契約與如何模擬失敗，收在 ## Tech。</li></ul></aside></section>
+<section id="wish-art" aria-labelledby="t-wish-art" data-cue="做 Art 時，最值得提早找誰一起試？" hidden><div class="sheet"><h1 id="t-wish-art">5. Art 分析</h1><div class="grid lesson-grid"><article><strong>User flow ＋ wireflow</strong><p>畫出打星旅程，再標每個畫面、按鈕與狀態轉移</p></article><article><strong>Lo-fi → Hi-fi prototype</strong><p>先試流程和狀態，再確認版位、文案與互動細節</p></article><article><strong>UX 報告</strong><p>記錄實際走過的路徑、發現的問題、修改與待決定項目</p></article></div><p class="takeaway">先用原型驗互動，再把確認的設計交給實作。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">先用原型驗互動，再把確認的設計交給實作。</p><h3>口說</h3><ul><li>Designer 先用 lo-fi prototype 走一次流程，看看空清單、儲存中、已打星和儲存失敗是否都能理解。wireflow 把流程接到具體畫面。</li><li>再用 hi-fi prototype 試點按區域、鍵盤操作與文案。按鈕固定叫「打星」，用 aria-pressed 表達狀態，失敗時提示「沒存成功」。</li><li>把原型、UX 報告和決定收在 ## Art。原型可供試走互動，持久化仍要用實際驗證。</li></ul></aside></section>
+<section id="workshop-proto-why" aria-labelledby="workshop-proto-why-title" hidden data-cue="既然原型能提早找出問題，&#10;怎麼做才不會讓它拖慢 PRD？"><div class="sheet">
+<h1 id="workshop-proto-why-title">Prototype：在 PRD 階段，把產品看清楚</h1>
+<p class="workshop-lead">Product 和 Tech 釐清後，進入 Art 就邀設計師一起操作原型，在開工前把體驗與可行性一起看清楚。</p>
+<svg class="visual" viewBox="0 0 1280 470" role="img" aria-label="共同操作原型：PM 定義行為與流程，設計師一起塑造體驗，工程師提早評估範圍與技術。三種職能在 PRD 階段就一起參與。">
+<path d="M310 115H435M845 115H970M640 270V325" class="line"/>
+<rect x="435" y="40" width="410" height="230" rx="5" fill="#eaf2f8"/>
+<path d="M435 80H845" class="line"/><circle cx="458" cy="60" r="5" fill="#2563a0"/><circle cx="477" cy="60" r="5" fill="#bacbd8"/>
+<text x="640" y="155" text-anchor="middle" class="large">共同操作原型</text>
+<text x="640" y="207" text-anchor="middle" class="small">看畫面 · 試流程 · 定行為</text>
+<text x="35" y="105" class="large">PM</text><text x="35" y="152" class="label">定義行為與流程</text><text x="35" y="192" class="small">不用再憑空想像</text>
+<text x="1000" y="105" class="large">設計師</text><text x="1000" y="152" class="label">一起塑造體驗</text><text x="1000" y="192" class="small">還來得及改的時候參與</text>
+<text x="640" y="370" text-anchor="middle" class="large">工程師</text><text x="640" y="415" text-anchor="middle" class="label">提早評估實作範圍與技術細節</text>
+</svg>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">Product 和 Tech 釐清後，進入 Art 就邀設計師一起操作原型，在開工前把體驗與可行性一起看清楚。</p><h3>口說</h3><ul><li>PM 還在寫 PRD。等產品規則和技術邊界釐清，就進入 Art，留時間與設計師一起設計頁面架構、操作流程、回饋和各種狀態。這時還改得動。</li><li>PM 帶著代表旅程試走，設計師調整細節。有可行性疑問時請工程師一起點，直接確認互動能不能做、是否與既有行為衝突。</li><li>桌布案例請大家點一次打星，再看重整、空清單與儲存失敗。團隊可以趁開工前決定成功和失敗各該出現什麼。</li></ul></aside></section>
+<section id="workshop-proto-how" aria-labelledby="workshop-proto-how-title" hidden data-cue="原型定下的流程和決策，&#10;會放進 design.md 的哪裡？"><div class="sheet">
+<h1 id="workshop-proto-how-title">沿用既有設計，更快做出可討論的原型</h1>
+<p class="workshop-lead">用 Agent 降低高傳真原型的製作成本，讓團隊在動工前多試、多調整。</p>
+<svg class="visual" viewBox="0 0 1280 470" role="img" aria-label="沿用既有產品網站、Figma 與 Storybook，依 spec-out 確認原型範圍，由 agentflow 的 ux-prototype.md 流程建立可操作的高傳真原型。PM、設計師、工程師共同試用，將決策收回 design.md。">
+<path d="M300 145H455M815 145H970" class="flow"/>
+<text x="30" y="87" class="large">既有設計</text><text x="30" y="145" class="label">產品網站</text><text x="30" y="185" class="label">Figma · Storybook</text><text x="30" y="235" class="small">沿用元件，統一畫面細節</text>
+<rect x="470" y="48" width="330" height="230" rx="4" fill="#eaf2f8"/>
+<text x="635" y="110" text-anchor="middle" class="large code">spec-out</text><text x="635" y="161" text-anchor="middle" class="label">確認範圍與細緻程度</text><text x="635" y="211" text-anchor="middle" class="small">agentflow 內建流程</text><text x="635" y="246" text-anchor="middle" class="small code">ux-prototype.md</text>
+<text x="1000" y="87" class="large">高傳真原型</text><text x="1000" y="145" class="label">能操作、能討論</text><text x="1000" y="195" class="small">PM ＋ 設計師 ＋ 工程師</text><text x="1000" y="235" class="small">一起試用，提早調整</text>
+<path d="M1130 280V340H640V370" class="flow"/>
+<text x="640" y="421" text-anchor="middle" class="label">把確認的流程與決策，收回 design.md</text>
+</svg>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">用 Agent 降低高傳真原型的製作成本，讓團隊在動工前多試、多調整。</p><h3>口說</h3><ul><li>過去高傳真原型費時、成本高，這步常被跳過。現在可請 Agent 沿用既有網站、Figma 或 Storybook 的元件與樣式，先做出可操作的代表旅程。</li><li>用 <code>spec-out</code> 確認範圍與細緻程度，再依 Agentflow 的 <code>ux-prototype.md</code> 流程產出原型。原型用來驗證互動意圖。資料保存等行為還需在正式實作中驗證。</li><li>PM 和設計師一起試走主要情境，有疑問時請工程師核對可行性與既有行為。把共識、改動與剩餘問題記回 design.md，交付時大家才有共同依據。</li></ul></aside></section>
+<section id="workshop-design-map" aria-labelledby="workshop-design-map-title" hidden data-cue="接著以「桌布打星」這個範例，&#10;對照右邊這三組資訊。"><div class="sheet">
+<h1 id="workshop-design-map-title">design.md 的關鍵架構</h1>
+<p class="workshop-lead">先留下原始需求與 Product、Tech、Art 決策，最後把它們落成三組可驗收的契約。</p>
+<svg class="visual" viewBox="0 0 1280 490" role="img" aria-label="原始需求連結產品、技術與設計三個面向，並落實為系統設計保證 invariants、驗收條件 acceptance criteria、驗收方式 validations。">
+<path d="M180 223H295M295 110V340M295 110H330M295 223H330M295 340H330M635 110H675V340H635M635 223H715" class="line"/>
+<text x="15" y="210" class="large">原始</text><text x="15" y="266" class="large">需求</text>
+<g><text x="355" y="106" class="label">產品 Product</text><text x="355" y="141" class="small">規則、代表旅程</text><path d="M355 170H610" class="line"/><text x="355" y="218" class="label">技術 Tech</text><text x="355" y="253" class="small">執行環境、資料契約</text><path d="M355 282H610" class="line"/><text x="355" y="330" class="label">設計 Art</text><text x="355" y="365" class="small">頁面、互動、狀態</text></g>
+<rect x="740" y="35" width="510" height="405" rx="4" fill="#eaf2f8"/>
+<text x="785" y="102" class="label">系統設計保證</text><text x="785" y="139" class="small">Invariants：什麼不能被破壞？</text><path d="M785 170H1205" class="line"/>
+<text x="785" y="222" class="label">驗收條件</text><text x="785" y="259" class="small">Acceptance criteria：怎樣算完成？</text><path d="M785 290H1205" class="line"/>
+<text x="785" y="342" class="label">驗收方式</text><text x="785" y="379" class="small">Validations：如何證明做到？</text>
+</svg>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">先留下原始需求與 Product、Tech、Art 決策，最後把它們落成三組可驗收的契約。</p><h3>口說</h3><ul><li>由左至右讀製作順序。第一類是原始需求，中間三類把產品、技術和設計決策留下來。</li><li>右側三類是實作與驗收時重量最高的資訊。Invariants 說明哪些保證不可破壞，Acceptance criteria 定義使用者能觀察到的結果，Validations 說明在哪個環境、用什麼操作與證據驗證。</li></ul></aside></section>
+<section id="p9" aria-labelledby="t9" data-cue="規格說清楚要做什麼，&#10;tracker 確保全部皆完成。" hidden><div class="sheet"><h1 id="t9">6.1 design.md 節錄</h1><div class="contract">
+<article><h2><small>Invariant</small>不變條件</h2><p><code>INV-1</code> 只有儲存成功後才顯示「已打星」。</p></article>
+<article><h2><small>AC</small>驗收條件</h2><p><code>AC-1</code> 重整後仍為已打星。</p><p><code>AC-2</code> 空清單顯示空狀態。</p><p><code>AC-3</code> 儲存失敗時維持未選取。</p></article>
+<article><h2><small>Validation</small>驗證方式</h2><p><code>AC-1</code> 將 wp-001 打星，在同一設定檔重整，檢查選取狀態。</p><p><code>AC-2</code> 載入零張圖片，確認顯示空狀態且沒有錯誤提示。</p><p><code>AC-3</code> 模擬寫入失敗，確認星號未選取且出現「沒存成功」。</p></article>
+</div><p class="takeaway">規格、驗收條件與驗證方式對齊後，Agent 就知道要做什麼、怎麼證明。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">規格、驗收條件與驗證方式對齊後，Agent 就知道要做什麼、怎麼證明。</p><h3>讀懂三種條款</h3><p>把前五步確認的內容整合成 design.md，這是實作的單一事實來源。取得開工授權後，搭配 tracker.md 開始執行。</p><ul><li>INV 是任何情況下都不能破的保證。</li><li>AC 是看得見、可以操作的例子。</li><li><b>Validation 要寫清楚</b>　用什麼檢查、用哪份資料、在哪裡跑、證據長什麼樣。</li></ul><h3>標記證據與決策狀態</h3><ul><li>計畫中的檢查，不等於已通過的檢查。</li><li>文件裡要分別標示 DECIDED（已決定）與 OPEN（待決定）。</li></ul></aside></section>
+<section id="wish-tracker" aria-labelledby="t-wish-tracker" data-cue="交付之後，&#10;這兩份文件還要維護嗎？" hidden><div class="sheet"><h1 id="t-wish-tracker">6.2 tracker.md 節錄</h1><div class="grid lesson-grid"><article><strong>T-1　DONE</strong><p>完成打星按鈕，保留可辨識的選取狀態。</p></article><article><strong>T-2　DOING</strong><p>驗證 wp-001 重整後仍已打星（AC-1）。</p></article><article><strong>T-3　TODO</strong><p>模擬寫入失敗，確認星號未選取且有提示（AC-3）。</p></article></div><p class="takeaway">設計規格回答「做什麼」，tracker 回答「做到哪裡、下一步是什麼」。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">設計規格回答「做什麼」，tracker 回答「做到哪裡、下一步是什麼」。</p><h3>口說</h3><ul><li>Agent 把 design.md 拆成工作項目，寫出執行順序、狀態、驗收條件對照與接續方式。若卡住，使用 BLOCKED 並記下原因與下一步。</li><li>打開 tracker，接手者一眼就知道目前在驗重整、下一個要查寫入失敗。規格仍由 design.md 提供。</li></ul></aside></section>
+<section id="p10" aria-labelledby="t10" data-cue="這兩份檔案要寫到什麼程度，下一位同事才能接手？" hidden><div class="sheet"><h1 id="t10">design.md 和 tracker.md 的<span class="accent">免洗</span>人生</h1><div class="grid">
+          <article>
+            <strong>開發中</strong>
+            <p>design.md 記規格，tracker.md 記進度</p>
+          </article>
+          <article>
+            <strong>實作完成</strong>
+            <p>兩份文件功成身退，保留當時的決策與執行紀錄。</p>
+          </article>
+          <article>
+            <strong>查系統現況</strong>
+            <p>看持續維護的產品文件。</p>
+          </article>
+        </div></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><h3>交付後去哪裡查</h3><ul><li>實作完成後，design.md 和 tracker.md 都功成身退。tracker 結案後只是歷史紀錄，無須再維護。要追溯當初的方案與理由，可查當時的 design.md；要了解系統現況，請看持續維護的產品文件。</li><li>交付後更新受影響的產品文件（如操作說明），依 product-docs.md 維護；跨任務仍有效且已接受的系統保證留在專案的權威契約或不變條件登錄檔。</li></ul><h3>教學與驗收</h3><ul><li>eli5: 會產生互動動畫的 HTML 說明，適合教學或建立心智模型。需要驗收時，回到實際操作與測試觀察。</li></ul><p>回到交接前的那一刻。以訂單取消為例，來看 Agentflow 怎麼把已談妥的需求整理成可交接的規格。</p></aside></section>
+<section id="spec-out" aria-labelledby="spec-out-title" hidden data-cue="假設功能已經完工，下一個產品也想用這個確認對話框，怎麼共用？">
+<div class="sheet">
+<h1 id="spec-out-title">Agentflow 指令 <em>spec-out</em></h1>
+<h2 class="command-purpose">把取消規則寫成可交接的規格</h2>
+<ul class="workshop-rows">
+<li><strong>沿用訪談</strong><span>接續同一份 design.md，已有決定就沿用，只追問缺口。</span></li>
+<li><strong>補齊規格</strong><span>Product 定規則，Tech 查失敗與復原，Art 定義畫面狀態與文案。</span></li>
+<li><strong>交接</strong><span>把每條驗收條件連到驗證方式，用 tracker.md 列出待做任務與依賴。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<h3>口說</h3>
+<p class="note-takeaway">spec-out 完成可交接的規格</p>
+<p><code>spec-out 接續訂單取消的同一份 design.md，補齊 Product、Tech、Art、失敗與復原情境，以及驗收條件，產出 tracker.md。這次做到規格交接為止。</code></p>
+<h3>何時用。</h3>
+<p>準備讓各角色共同定稿，並交給工程或代理實作。</p>
+<p>可從原始需求直接開始，新規格至少訪談一輪。</p>
+<p>同一功能已有有效且有紀錄的 <code>go-hunt</code> 訪談時，沿用決策，只追問新缺口或受變更影響的部分。</p>
+<p>追問以能否完成規格為準，沒有固定題數上限。</p>
+<h3>怎麼查。</h3>
+<p>Product 寫清楚使用者、結果和產品規則。</p>
+<p>Tech 查程式、資料、介面與失敗、重試或並行。</p>
+<p>Art 查實際產品、Figma 指定版本與變體、元件、互動、狀態與文案。</p>
+<p>保留原始需求和查證來源，標明哪些內容已決定、已觀察、屬假設、仍是提案或仍待決。</p>
+<h3>會留下什麼。</h3>
+<p>完成時同一份 <code>design.md</code> 會把需求連到 AC（可觀察的驗收條件）與 INV（各情境都要維持的保證），並寫明如何驗證。</p>
+<p>連結的 <code>tracker.md</code> 列出任務、依賴、路徑與對應檢查，未開始的實作維持 TODO。</p>
+<p>規格有重要缺口就保留 DRAFT，交接時標明缺什麼、由誰處理。</p>
+<p>正式實作與可執行原型各自需要適用的授權。</p>
+<p>假設功能已經完工，下一個產品也想用這個確認對話框，怎麼共用？</p>
+</aside>
+</section>
+<section id="design-sync" aria-labelledby="design-sync-title" hidden data-cue="回到實作交接，有了完整規格，人還需要先把任務切成小票嗎？">
+<div class="sheet">
+<h1 id="design-sync-title">Agentflow 指令 <em>design-sync</em></h1>
+<h2 class="command-purpose">盤點可共用的取消確認對話框</h2>
+<ul class="workshop-rows">
+<li><strong>手動盤點</strong><span>完工後可下指令，比對設計系統、Figma、Storybook 與程式裡的元件。</span></li>
+<li><strong>自動提議</strong><span>任務改到共用資產或其用法，又發現具體、未解的落差，Agent 可在結案時提議。</span></li>
+<li><strong>逐項核准</strong><span>在 devlog 指定項目 ID 和個別指示。Agent 核對權限後只套用核准項目，供各產品沿用。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<h3>口說</h3>
+<p class="note-takeaway">design-sync 盤點並逐項核准共用設計</p>
+<p><code>design-sync 訂單取消使用的確認對話框。比對 Figma、Storybook 和目前程式碼，列出共用元件與各產品的差異。</code></p>
+<h3>何時用。</h3>
+<p>要查共用元件、設計 token 或圖示在不同產品的用法。</p>
+<p>開始時只讀受影響範圍，核對權威來源、版本、維護者、變體與使用處，再列出可重用、合併、新增、退役或同步的具體項目。</p>
+<h3>如何核准。</h3>
+<p>在 devlog 的對應問題填入要做的項目 ID 和個別指示，例如「核准第 1 項，保留後台用的變體」。</p>
+<p>代理在現況、依賴和目的地權限核對後，只套用核准項目，並回報已套用、延後與受阻項目。</p>
+<p>提議的內容有重大變動時，重新核准該項。</p>
+<h3>何時會主動提議。</h3>
+<p>某次任務已變更共用設計資產或其用法，同時發現具體且尚未解決的落差，代理可在結案時用既有發現提出選做事項。</p>
+<p>團隊仍逐項決定，原任務可先結案。</p>
+<p>回到實作交接，有了完整規格，人還需要先把任務切成小票嗎？</p>
+</aside>
+</section>
+<section id="p16" aria-labelledby="t16" data-cue="把目標、邊界與驗收交給 Agent 後，&#10;從哪裡掌握進度？" hidden><div class="sheet"><h1 id="t16">一大包任務需先切分再交付給 Agent 實作嗎？</h1><div class="grid lesson-grid"><article><strong>人給方向與關卡</strong><p>目標、邊界、待拍板事項、驗收條件</p></article><article><strong>Agent 拆解並執行</strong><p>規劃順序、找依賴、驗證並回報</p></article><details id="correction-example"><summary>AI 出錯時怎麼辦</summary><ol><li>指出錯在哪裡。</li><li>給出改進方向。</li><li>重新說明目標與 AC。</li></ol><p>重整後星號消失。請查儲存與重新載入流程，保留原本範圍，補上 AC-1 的測試並回報結果。</p></details></div><p class="takeaway"><strong>建議：通常<span class="accent">直接交付整份任務</span>，由 <span class="accent">Agent 自行拆解</span>。</strong></p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">建議：通常直接交付整份任務，由 Agent 自行拆解。</p><h3>口說</h3><ul><li>建議把一大包已釐清的任務與完整 design.md 直接交給 Agent。它擅長規劃、分解、找依賴，再依序執行。</li><li>人先給目標、範圍、不能跨過的邊界、必要的決策關卡與驗收條件。切得太細可能把脈絡切散，也可能讓 Agent 照票做卻漏掉相依的變更。</li><li>Agent 做偏時，說清楚觀察到的錯誤、預期結果與要守住的邊界，請它找原因、修正並驗證。</li></ul></aside></section>
+<section id="p11" aria-labelledby="t11" data-cue="開發到一半需求變動了該如何處理？" hidden><div class="sheet"><h1 id="t11">B. <em>監工</em>三訊號</h1><div class="grid">
+          <article><strong>tracker.md</strong><p>觀察待辦清單每一項皆打勾</p></article>
+          <article><strong>devlog [WIP]</strong><p>進度、卡點與下一步</p><details id="checkpoint-example"><summary>檢查點範例</summary>
+            <p><b>已完成：</b>打星按鈕。</p>
+            <p><b>進行中：</b>重整驗證。</p>
+            <p><b>下一步：</b>以 wp-001 驗 AC-1，再模擬失敗。</p>
+            <p><b>待辦：</b>儲存失敗。</p></details></article>
+          <article><strong>工具呼叫</strong><p>Agent 當下操作的工具與狀態</p></article>
+        </div></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><h3>從哪裡看進度</h3><ul><li>tracker 的 TODO、DOING、BLOCKED、DONE 讓接手者找得到目前狀態與下一步。驗收時開對應的測試結果和 PR。</li><li>啟用 [WIP] 的專案會記錄定期檢查點。即使關閉 [WIP]，仍可看 tracker 或 devlog 的恢復資訊。看見「等你決定」時，找負責人處理。</li><li>工具呼叫可以用來看有沒有偏離，例如改到範圍外的檔案。</li></ul><h3>介入與接手</h3><ul><li><b>什麼時候該介入</b>　決定卡住、做法偏離 design.md、同一個錯反覆出現。</li><li>工作中斷或換人接手時，用 godev 從 tracker 與 devlog 接續未完成的工作，不必從頭開始。</li></ul></aside></section>
+<section id="p12" aria-labelledby="t12" data-cue="如果 Agent 做錯了，&#10;怎麼把它帶回原本的目標？" hidden><div class="sheet"><h1 id="t12">中途改需求的處理方式</h1><div class="grid">
+<h2>「把星號移到卡片角落」</h2><article><strong>提議</strong><p>Designer 提議調整位置。</p></article>
+<article><strong>負責人決定</strong><p>由 Designer 確認新的點按位置。</p></article>
+<article><strong>更新規格與任務</strong><p>把確認的變動告知 Agent，由它找出並更新受影響的內容。</p></article>
+<article><strong>重查受影響的證據</strong><p>重驗新位置的點按和重整後的狀態。</p></article>
+</div><p class="takeaway">人確認變動後告知 Agent。<br>Agent 找出要同步的地方並重查受影響的證據。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">人確認變動後告知 Agent。<br>Agent 找出要同步的地方並重查受影響的證據。</p><h3>先確認決定</h3><ul><li><b>情境</b>　設計師在聊天室提議「已打星改成卡片角落的星號」。</li><li>這屬於互動決定，由負責的 Designer 明確確認；如果會影響產品範圍，再加上 PM 確認。</li></ul><h3>同步規格與證據</h3><ul><li><b>確認後，只需告知 Agent 變動</b>　「把星號移到卡片角落。」由它找出並更新 design.md、相關任務與受影響的驗證。本例的 AC-1 仍成立。</li><li>受影響的證據標為「未證明」，只重跑這些檢查。</li><li>上線決定仍由 Ops 依原本的權限判斷。</li></ul><h3>討論反例</h3><ul><li><b>反例</b>　設計師已確認要改位置，決定卻只留在聊天室。團隊依舊版規格交付，舊版測試仍可能全綠。</li></ul></aside></section>
+<section id="workshop-steer" aria-labelledby="workshop-steer-title" hidden data-cue="修正回到明確驗收條件。&#10;下一步，決定這次要查多深。"><div class="sheet">
+<h1 id="workshop-steer-title">當 AI 出錯時，給它可執行的下一步</h1>
+<ul class="workshop-rows">
+<li><strong>別用情緒指令</strong><span>罵模型不會修好星號。</span></li>
+<li><strong>1. 指出錯誤</strong><span>重整後，星號消失了。</span></li>
+<li><strong>2. 提出改法</strong><span>確認打星有寫入，畫面重載時有讀回。</span></li>
+<li><strong>3. 重申目標與驗收</strong><span>同一瀏覽器設定檔重整後，wp-001 仍為已打星。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">提供具體可行的修正指示，讓模型知道怎麼改、怎樣才算修好。</p><h3>口說</h3><ul><li>罵模型只會消耗時間、token 和自己的情緒。推論靠 GPU、記憶體和模型參數執行，道歉是文字回應，修正仍要靠具體指示。</li><li>先描述觀察到的錯誤，再指出可試的改法。把原本的目標和驗收條件一起重申，請 Agent 用相同條件重跑驗證。</li></ul></aside></section>
+<section id="p13" aria-labelledby="t13" data-cue="最常被忽略的一點：&#10;綠燈到底證明了什麼？" hidden><div class="sheet"><h1 id="t13">C. <em>驗收</em>看重點</h1><div class="grid">
+<article><strong>low</strong><p>影響小、可回復 → 看測試結果與變更</p></article>
+<article><strong>mid</strong><p>一般行為改變 → 加測重點情境、親手試</p></article>
+<article><strong>high</strong><p>權限、資料、金流、上線 → 依團隊規則由人判斷</p></article>
+</div><p class="takeaway">依實作內容影響程度決定人要看多深。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">依實作內容影響程度決定人要看多深。</p><h3>人與 Agent 怎麼分工</h3><ul><li>把 90/10 當成工作分配的目標。讓 Agent 自動完成大部分例行 code review 與 QA，把人工時間留給高風險、證據有缺口或需要簽核的變更。</li></ul><h3>風險怎麼定</h3><ul><li><b>Agentflow 依四件事分級</b>　實際行為、影響範圍、可逆性、不確定性。</li><li>檔案類型或測試全綠，都不能單獨證明風險是 low。</li><li><b>打星功能屬於 mid</b>　它是一般的行為改變，有回歸的可能。</li></ul><h3>審查與簽核</h3><ul><li>在 Agentflow 的一般路徑中，mid、high 會進入 deep-review。</li><li>如果你懷疑某個具體的失敗，也可以明確下 deep-review。它只做檢查與安全驗證，不修改程式。</li><li>由誰簽核依團隊政策決定。Agent 的審查不能代替人的簽核。</li></ul></aside></section>
+<section id="p14" aria-labelledby="t14" data-cue="既然綠燈有範圍，&#10;每個 PR 要由誰查、查到多深？" hidden><div class="sheet"><h1 id="t14">綠燈不等於做對</h1><div class="grid">
+<h2>綠燈證明斷言成立，先看斷言查了什麼</h2><article class="weak-assert"><strong>✗ 按鈕存在</strong><pre><code>assert(打星按鈕可見)</code></pre></article>
+<article><strong>✓ 重新整理後，wp-001 仍為已打星</strong><pre><code>重新整理()
+等圖片列表載入()
+assert(wp-001 的打星狀態為選取)</code></pre></article>
+</div></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><h3>證據能支持什麼</h3><ul><li><b>Agent 說「完成」</b>　只是宣告。</li><li><b>tracker 更新</b>　代表已記錄的任務狀態。</li><li><b>prototype</b>　呈現互動意圖。</li><li><b>測試全綠</b>　代表該次執行中的斷言成立。</li><li><b>包含重新整理的端到端測試（E2E）</b>　在該環境觀察使用者看得到的狀態。</li></ul><h3>對照同一條驗收條件</h3><p>用同一個驗收條件對照左右兩段測試。左邊只看到按鈕，右邊還觀察同一張圖在重整後的選取狀態。若仍有疑問，走一次關鍵操作，確認畫面、操作回饋與證據一致。</p></aside></section>
+<section id="workshop-review-stages" aria-labelledby="workshop-review-stages-title" hidden data-cue="知道何時需要人之後，來看 Agent 能替工程師驗到多深。"><div class="sheet">
+<h1 id="workshop-review-stages-title">AI 時代的 Code Review 三階段</h1>
+<ul class="workshop-rows">
+<li><strong>1. Agent 分級與驗證</strong><span>低風險跑例行檢查。中、高風險加做 deep-review。</span></li>
+<li><strong>2. 人核對意圖與證據</strong><span>需要介入時，查關鍵決策、驗收條件與不變量。</span></li>
+<li><strong>3. 人掌握架構</strong><span>用 eli5: 看模組、資料流與影響範圍。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">把可重跑的檢查交給 Agent，把人工判斷留給高風險與證據缺口。</p><h3>口說</h3><ul><li>讓 Agent 先看行為、影響範圍、可逆性與不確定性，跑測試及 CI 檢查，回報可重跑的證據和缺口。中、高風險進入 <code>deep-review</code>，依失敗風險加深檢查。</li><li>一般變更在檢查充分、團隊規則允許時，可把 PR 留作可追溯的變更紀錄，省下逐行人工審查。碰到高風險、證據不足或政策要求時，請負責人確認需求意圖、關鍵取捨、AC（驗收條件）和 invariants（系統必須維持的規則）。必要時試走操作或讀取關鍵程式，由有權責的人簽核。</li><li>理解架構是另一項工作。用 <code>eli5:</code> 畫出點星號 → 寫入 → 重整讀取的資料流，指出失敗時畫面如何處理，再抽查圖與實際程式是否一致。人要能說清楚變更影響和出問題時從哪裡查。</li><li>Uncle Bob 的 ub-mode 四件套可供深審參考。crapper 找出複雜度高且測試薄弱的函式，dryer 找結構重複，mutator 檢查測試能否抓到刻意植入的錯誤，uml-viewer 顯示元件與依賴方向。依風險選用，先確認專案已安裝適用工具。</li></ul><h3>參考資料</h3><ul><li><a href="https://github.com/unclebob/ub-mode">Uncle Bob 的 ub-mode</a></li></ul></aside></section>
+<section id="workshop-review-tools" aria-labelledby="workshop-review-tools-title" hidden data-cue="審查能留下可重跑的證據後，再看整套工作流如何擴大協作。"><div class="sheet">
+<h1 id="workshop-review-tools-title">Agent 可以自動驗到多深？</h1>
+<ul class="workshop-rows">
+<li><strong>性質測試</strong><span>換不同圖片和操作順序，驗證重整後星號仍正確。</span></li>
+<li><strong>變異測試</strong><span>刻意跳過儲存，確認測試真的會失敗。</span></li>
+<li><strong>狀態與異常</strong><span>測試寫入失敗、快速切換、重整與畫面回應。</span></li>
+<li><strong>固定規則檢查</strong><span>讓 CI 查型別、依賴、覆蓋率和專案規則。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">對照規格挑能揭露失敗的檢查，讓每項結論都能回到具體證據。</p><h3>口說</h3><ul><li>Property testing 從規格推導通則。產生多組圖片 ID 和打星／取消操作，確認重新載入後，每張圖的狀態都等於最後一次成功寫入的值。Mutation testing 則在隔離副本刻意跳過持久化，確認驗收測試會變紅。若仍是綠燈，先查斷言有沒有真的觀察持久化結果。</li><li>依可能的失敗加查。Fuzz testing 餵入意外格式，monkey testing 隨機操作介面，找出崩潰或狀態矛盾。狀態或模型測試用有限狀態機走合法與非法的順序。負載與壓力測試檢查大量操作下的延遲與失敗，視覺回歸比對基準畫面。</li><li>若重試、並行或中斷復原的關鍵規則難以靠範例覆蓋，可以用 TLA+ 建模，請 TLC 在設定的有限範圍內找反例。模型檢查的結論取決於模型、假設及範圍，仍要確認實作符合模型。</li><li>把適合反覆執行的檢查放進 CI：靜態分析與型別檢查、SAST 與安全掃描、依賴檢查、變更行覆蓋率，以及從歷來審查整理出的專案不變量。SonarQube 類工具可集中呈現規則命中。程式碼依賴圖幫忙找受影響的呼叫方，CI 的風險分類器可把可疑變更送進較深的審查。</li><li>直接請 Agent 依規格補測並跑工具，就能從這些方法開始。在 PR 留下驗收條件、實際斷言、失敗案例和未驗到的範圍，讓人看得出證據支持哪些結論。</li></ul><h3>參考資料</h3><ul><li><a href="https://lamport.azurewebsites.net/tla/tla.html">Leslie Lamport 的 TLA+ 與 TLC 文件</a></li></ul></aside></section>
+<section id="p17" aria-labelledby="t17" data-cue="第四代把入口搬進聊天室。一則訊息怎麼一路變成可審查的成果？" hidden><div class="sheet"><h1 id="t17">Agentic Workflow 四代進化史</h1><ol class="evolution"><li><span>第 1 代</span><strong>單人兼任</strong><p>一人做多種決定</p></li><li><span>第 2 代</span><strong>一人主控</strong><p>由操作人找負責人確認</p></li><li><span>第 3 代</span><strong>共享紀錄協作</strong><p>各職能非同步接手</p></li><li><span>第 4 代</span><strong>聊天入口</strong><p>從聊天參與，決定仍寫回共用紀錄</p></li></ol><p class="takeaway">入口越方便，越需要把決策和狀態留在大家都看得到的地方。</p></div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">入口越方便，越需要把決策和狀態留在大家都看得到的地方。</p><h3>四代怎麼演化</h3><p>四代依序擴大參與：從一人兼任，到有人主控，再用共同紀錄分工，最後把參與入口帶進聊天室。</p><ul><li><b>單人兼任</b>　小事做得來，事情一大，兩邊都顧不好。</li><li><b>一人主控</b>　形成單點失敗，那個人請假，工作就停。</li><li><b>共享紀錄（例如 GitHub）</b>　可以分散、非同步協作。</li><li><b>聊天入口</b>　最方便，但看不到 Agent 運作細節，人會不安。</li></ul><h3>共同原則</h3><ul><li>不論入口是 CLI、GitHub 還是聊天室，決策與狀態都要寫回共享紀錄。</li><li>實作、推送和通知各自依現有授權與設定執行。</li><li>@ 提及只能在已授權的頻道使用。</li><li>Agentflow 選用 GitHub 協作時有對應規則，但不會因此新增發布權限。</li></ul><p>來看一個工程團隊已經做到的例子，從聊天室交付任務，再到雲端執行。</p></aside></section>
+<section id="chat-cloud-workflow" aria-labelledby="chat-cloud-workflow-title" hidden data-cue="大家都在聊天室發言，最後的決定記在哪裡？">
+<div class="sheet">
+<h1 id="chat-cloud-workflow-title">agentic coding 的終極聖杯</h1>
+<p class="cloud-vision">願景是讓每個人都能在 Teams 或 Slack 開口許願，由雲端 Agent 跑完整條工作流程。</p>
+<ol class="cloud-route"><li>聊天室確認需求</li><li>雲端實作與驗證</li><li>原討論串驗收</li></ol>
+<p class="case-line"><strong>矽谷已有實例。</strong> Stripe 在 2026 年 2 月公開了從 Slack 到送交人工審查的 PR 流程。台灣的各位，你們團隊已經接通哪一段？</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">把一次交接接通，讓下一位同事直接看到需求、成果與證據。</p>
+<h3>已經做到哪裡</h3><p>Stripe 在 2026 年 2 月 9 日介紹 Minions。工程師可從 Slack 下任務。Agent 在隔離的雲端開發環境修改程式，備妥通過持續整合（CI）檢查的變更，再由工程師開 PR 並送審。這是一家公司的工程案例，能證明這段路走得通。<a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe 工程團隊的 Minions 案例</a></p><h3>帶回自己的團隊</h3><p>更遠的願景是各職能共用一個聊天入口，減少重抄規格、交接遺漏和版本落差。請現場同事舉例：哪一段已能在聊天室發動，哪一段仍要人逐一轉述？選後者試接一段，讓雲端執行結果和待決事項回到原討論串。</p>
+</aside>
+</section>
+<section id="chat-collaboration" aria-labelledby="chat-collaboration-title" hidden>
+<div class="sheet">
+<h1 id="chat-collaboration-title">全團隊從聊天室協作</h1>
+<ol class="v2-flow">
+<li><h2>聊天室</h2><p>提出需求、討論並確認決策。</p></li>
+<li><h2>Cloud Agent</h2><p>接手需求，統整各方意見，執行並回報。</p></li>
+<li><h2>Git 版控的 Spec</h2><p>共同依循最新規格、正式決策和驗收條件。</p></li>
+</ol>
+<p class="v2-return"><strong>回到同一串對話</strong>。Agent 貼出規格差異、執行結果，以及需要人決定的問題。</p>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">聊天是共同入口，Git 裡的 Spec 是唯一準據。</p>
+<h3>口說</h3>
+<ul>
+<li>這是整套協作方案的核心。想像 PM 在 Slack 類型的聊天室提出收藏需求，設計師補上空狀態，工程師說明暫時只支援同一瀏覽器，QA 補上重新整理的情境。每位同事都能用同一個聊天介面參與。</li>
+<li>Cloud Agent 接手整串討論，彙整重點、追問未定事項，再把已確認的決策和修改寫進同一份 Git 規格。它將版本差異和結果貼回原討論串，大家既能繼續對話，也能沿連結核對目前的正式版本。</li>
+<li>聊天室承接提問、討論和修改，執行所需的資料則集中在企業核准的雲端環境。各職能可以透過聊天參與，由 Agent 同步各方資料和規格，降低個人要學會 IDE、Git 或部署工具才能加入的門檻。</li>
+</ul>
+</aside>
+</section>
+<section id="enterprise-agent" aria-labelledby="enterprise-agent-title" hidden data-cue="換了協作環境，切票、估點、Sprint 和人工把關要如何調整？">
+<div class="sheet">
+<h1 id="enterprise-agent-title">Agent 在企業環境裡執行</h1>
+<div class="grid lesson-grid">
+<article><strong>團隊用聊天介面</strong><p>從原討論串收到進度、規格差異和待確認事項。</p></article>
+<article><strong>Agent 跑在企業端</strong><p>內部伺服器或團隊專屬 VDI 可執行 Claude Code 等 Agent。</p></article>
+<article><strong>沿用既有風控</strong><p>依企業規則管理權限、資料存取、審批和稽核紀錄。</p></article>
+</div>
+</div>
+<aside aria-label="講解重點" tabindex="0">
+<h2>講解重點</h2>
+<p class="note-takeaway">講者看好從 2027 年起，團隊把 Agent 工作移到企業管理的環境。</p>
+<h3>口說</h3>
+<ul>
+<li>這是一種 cloud-based headless agentic workflow。成員從聊天室送出需求，Agent 在企業管理的執行環境讀取授權資料、同步規格、執行與回報。各人的電腦無須開著工作階段等它跑完。</li>
+<li>例如團隊可以使用專屬 Windows VDI，主要操作這個環境的是 Claude Code 等 Agent。企業仍以既有的資安與風控規則管理它能讀寫的資源、何時需要審批、如何追溯變更。這是講者對 2027 年起團隊工作方式的展望。</li>
+</ul>
+<p>回到自己的團隊，哪些分工和把關方式也要跟著改？這是大家最常問的一組問題。</p></aside>
+</section>
+<section id="workshop-workflow-faq" aria-labelledby="workshop-workflow-faq-title" hidden data-cue="工作分配改了以後，&#10;我們最常問的是自己的工作會不會被取代。"><div class="sheet">
+<h1 id="workshop-workflow-faq-title">Agentic Workflow 常見問題</h1>
+<ul class="workshop-rows">
+<li><strong>還要切票、估點、分工實作嗎？</strong><span>把可一體交付的工作按完整規格交給 Agent。</span></li>
+<li><strong>還要跑 Sprint 嗎？</strong><span>可保留節奏，試三天或一週一次。</span></li>
+<li><strong>人的注意力放哪裡？</strong><span>許願定清楚，驗收看證據。</span></li>
+<li><strong>職能界線淡化</strong><span>懂提問、觀察、有品味與眼光，也能駕馭 Agent。</span></li>
+</ul>
+<p class="faq-emphasis">AI 時代，不冒險才是最大的冒險。</p>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">交付速度變快後，重新檢查原本的協作節奏和人工把關。</p><h3>口說</h3><ul><li>能按完整規格交給同一個 Agent 的工作，已不需要為了分派給多人而切票、估點、分工實作。Sprint 可繼續跑，也可跟著交付節奏縮短到三天或一週。人的注意力移到許願和驗收。</li><li>在高頻交付的團隊裡，一天合併數十個 PR、更新版本數次已是日常。這樣的工作節奏也改變了 Sprint 與人工審查的負擔。</li><li>PM、設計、工程和 QA 的界線逐漸重疊，單靠職稱劃分工作的意義愈來愈小。有品味與眼光、懂提問和觀察，又有駕馭 Agent 做事的能力（agent steering capability），這就是 AI 時代最搶手的 AI Engineer。</li><li>AI 時代，不冒險才是最大的冒險。選一個可回復的小任務踏出第一步，每個人都可以開始。</li></ul></aside></section>
+<section id="workshop-ai-risk" aria-labelledby="workshop-ai-risk-title" hidden data-cue="個人要練，團隊也要一起改。&#10;先看看導入的三個階段。"><div class="sheet">
+<h1 id="workshop-ai-risk-title">AI 會取代你的工作嗎？</h1>
+<div class="grid lesson-grid"><article><strong>會</strong><p>什麼都不做，被取代只是時間問題。</p></article><article><strong>不會</strong><p>現在升級專業的 AI 技能，就有機會找到新位置。</p></article></div><p class="takeaway">2027 結束前，轉型窗口只剩一年。之後就會由懂 AI 的人取代不懂的人。現在就開始改變！</p>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">以 2027 年底作為準備期限，現在開始升級自身專業的 AI 能力。</p><h3>口說</h3><ul><li>講者預判到 2027 年底，AI 取代工作的速度會更快，衝擊也會更大。一年是提醒大家開始準備的時間窗口。</li><li>什麼都不做，被取代只是時間問題。願意升級、練熟與自身專業相關的 AI 技能，就有機會在新的分工中創造價值、享受時代紅利。</li></ul></aside></section>
+<section id="workshop-adoption" aria-labelledby="workshop-adoption-title" hidden data-cue="回到團隊後，&#10;你想從哪一個需求開始？"><div class="sheet">
+<h1 id="workshop-adoption-title">團隊 AI 轉型三階段</h1>
+<ul class="workshop-rows">
+<li><strong>1. 個人學能</strong><span>以 90 分為練習目標，從 AI 通識與 Agentflow 開始。</span></li>
+<li><strong>2. 部門優化</strong><span>顧問進入各部門，陪團隊優化日常 AI 工作流。</span></li>
+<li><strong>3. 跨部門整合</strong><span>把共用規格、決策與驗收證據串起來。</span></li>
+</ul>
+</div>
+<aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">先建立共同基礎，再改善部門流程，最後整合跨部門工作流。</p><h3>口說</h3><ul><li>先讓每個人理解 AI 的運作與限制，並能用 Agentflow 走完一個小任務。90 分是內訓目標，用實作確認是否具備共同基礎。</li><li>接著由顧問進到各部門，找出可自動化的工作和要留下的人工決定。等各部門跑順，再以同一份規格和可重用的驗收證據整合交接。</li><li>挑一個小任務試點，記下規格取得共識的時間、等待審查的時間，以及重開率或驗收後才發現問題的比例。用同一組指標比較下一輪，再決定哪個流程值得擴大。</li></ul></aside></section>
+<section id="workshop-ai-roles" aria-labelledby="workshop-ai-roles-title" hidden data-cue="哪一次交接最值得先改？歡迎帶著你們的例子提問。"><div class="sheet">
+<h1 id="workshop-ai-roles-title">從下一個需求開始</h1>
+<p class="closing-line">許願時一起寫清楚目標，監工時看 Agent 的進度，驗收時親手試一次。</p>
+<p class="closing-action">今天就挑一個小需求，帶團隊跑完第一趟一條龍！</p>
+</div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">今天就挑一個小需求，帶團隊跑完第一趟一條龍！</p><h3>口說</h3><ul><li>請大家想一件下週就要做的小事，找出最容易掉棒的那次交接。邀接手的同事一起寫下一條驗收條件，再把整份任務交給 Agent，最後兩人一起試。</li></ul></aside></section>
+<section id="closing" aria-labelledby="t-closing" hidden><div class="sheet">
+<h1 id="t-closing">謝謝</h1>
+<p class="closing-action">Q&amp;A</p>
+<p class="closing-line">Jeremy Lu (jeremy@twmug.com)</p>
+</div><aside aria-label="講解重點" tabindex="0"><h2>講解重點</h2><p class="note-takeaway">開放提問，從大家最想改善的一次交接談起。</p><h3>口說</h3><ul><li>請大家舉一個團隊交接的例子，說說卡在哪一步。我們一起討論，下一次可以怎麼做。</li></ul></aside></section>
+</main>
+<script>(() => {
+  const deck = document.querySelector('[data-slide-deck]')
+  const teamIssues = deck.querySelectorAll('#p2 .team-issue')
+  for (const issue of teamIssues) {
+    issue.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return
+      issue.removeAttribute('data-animation')
+      // Commit the stopped animation before reapplying it.
+      issue.getAnimations({subtree: true})
+      issue.dataset.animation = 'hover'
+    })
+  }
+  deck.addEventListener('slide-navigation:show', () => {
+    for (const issue of teamIssues) issue.dataset.animation = 'entrance'
+  })
+})()
+</script><script>// Shared player extracted from the Agentflow workshop presentation.
+(() => {
+  'use strict'
+  const deck = document.querySelector('[data-slide-deck]')
+  if (!deck) return
+  const pages = [...deck.querySelectorAll(':scope > section')]
+  if (!pages.length) return
+  deck.tabIndex = -1
+  pages.forEach(page => { page.setAttribute('data-comment-context', '') })
+  const cue = document.createElement('div')
+  cue.id = 'slide-navigation-cue'
+  cue.hidden = true
+  cue.setAttribute('role', 'status')
+  cue.setAttribute('data-comment-overlay', '')
+  deck.append(cue)
+  deck.insertAdjacentHTML('afterend', `
+  <div id="slide-navigation-overview" role="region" aria-labelledby="slide-navigation-overview-title" data-commentor-shortcuts="off" hidden>
+    <div class="overview-head"><h1 id="slide-navigation-overview-title">投影片總覽</h1></div>
+    <ol class="slide-grid"></ol>
+  </div>
+  <nav id="slide-navigation" aria-label="簡報導覽">
+    <div class="paging">
+      <button id="slide-navigation-prev" title="上一頁（← 或 Shift + 空白鍵）">上一頁</button>
+      <output aria-live="polite"></output>
+      <button id="slide-navigation-next" title="下一頁（→ 或空白鍵）">下一頁</button>
+    </div>
+    <div class="tools" data-comment-toolbar>
+      <button id="slide-navigation-overview-toggle" aria-controls="slide-navigation-overview" aria-pressed="false" title="切換投影片總覽（D）">總覽 <kbd>D</kbd></button>
+      <button id="slide-navigation-more" aria-pressed="false" title="展開或收合整份簡報的案例與解答（M）">展開案例 <kbd>M</kbd></button>
+      <button id="slide-navigation-notes" aria-pressed="false">講解重點 <kbd>N</kbd></button>
+    </div>
+  </nav>
+  <dialog id="slide-navigation-jump-dialog" aria-label="跳到頁碼" data-commentor-shortcuts="off"></dialog>
+  <template id="slide-navigation-jump-template">
+    <form class="jump-form" novalidate>
+      <label>跳到頁碼 <input type="text" inputmode="numeric" autocomplete="off" enterkeyhint="go"></label>
+      <button type="submit">跳轉</button>
+      <p role="status" hidden></p>
+    </form>
+  </template>
+  `)
+  const counter = document.querySelector('#slide-navigation output')
+  const previous = document.querySelector('#slide-navigation-prev')
+  const next = document.querySelector('#slide-navigation-next')
+  const notes = document.querySelector('#slide-navigation-notes')
+  const more = document.querySelector('#slide-navigation-more')
+  const overview = document.querySelector('#slide-navigation-overview')
+  const overviewToggle = document.querySelector('#slide-navigation-overview-toggle')
+  const grid = overview.querySelector('.slide-grid')
+  const overviewButtons = []
+  const jumpDialog = document.querySelector('#slide-navigation-jump-dialog')
+  const jumpTemplate = document.querySelector('#slide-navigation-jump-template')
+  let index = 0
+  const allDetails = pages.flatMap(page => [...page.querySelectorAll('details')])
+  const panels = deck.querySelectorAll(':scope > section > aside')
+  more.hidden = !allDetails.length
+  notes.hidden = !panels.length
+  for (const panel of panels) {
+    panel.tabIndex = 0
+    const controls = document.createElement('div')
+    controls.className = 'note-scroll-controls'
+    panel.after(controls)
+    const buttons = ['top', 'bottom'].map(edge => {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'note-scroll'
+      button.dataset.edge = edge
+      button.hidden = true
+      button.setAttribute('aria-label', edge === 'top' ? '跳到講解重點開頭' : '跳到講解重點結尾')
+      button.onclick = () => {
+        panel.scrollTop = edge === 'top' ? 0 : panel.scrollHeight
+        panel.focus({preventScroll: true})
+      }
+      controls.append(button)
+      return button
+    })
+    function syncNoteOverflow() {
+      buttons[0].hidden = panel.scrollTop <= 1
+      buttons[1].hidden = panel.scrollHeight - panel.clientHeight - panel.scrollTop <= 1
+    }
+    const observer = new ResizeObserver(syncNoteOverflow)
+    observer.observe(panel)
+    panel.addEventListener('scroll', syncNoteOverflow, {passive: true})
+  }
+  const legacyDetailIds = deck.dataset.slideLegacyDetailIds?.split(',') || []
+  function syncMore() {
+    const open = allDetails.every(item => item.open)
+    more.firstChild.textContent = open ? '收合案例與解答 ' : '展開案例與解答 '
+    more.setAttribute('aria-pressed', String(open))
+  }
+  function show(n) {
+    index = Math.max(0, Math.min(pages.length - 1, n))
+    cue.hidden = true
+    pages.forEach((page, i) => { page.hidden = i !== index; page.inert = false })
+    setOverview(false)
+    deck.dispatchEvent(new Event('slide-navigation:show'))
+    counter.textContent = (index + 1) + ' / ' + pages.length
+    syncMore()
+    window.scrollTo(0, 0)
+  }
+  function showCue(after) {
+    show(after)
+    cue.replaceChildren(...pages[after].dataset.cue.split('\n').map(line => {
+      const text = document.createElement('span')
+      text.className = 'cue-line'
+      text.textContent = line
+      return text
+    }))
+    cue.hidden = false
+    pages[after].inert = true
+    notes.disabled = more.disabled = true
+    previous.disabled = false
+  }
+  function forward() {
+    if (next.disabled) return false
+    if (cue.hidden && pages[index].dataset.cue) showCue(index)
+    else show(index + 1)
+    return true
+  }
+  function back() {
+    if (previous.disabled) return false
+    if (cue.hidden && pages[index - 1].dataset.cue) showCue(index - 1)
+    else show(cue.hidden ? index - 1 : index)
+    return true
+  }
+
+  function slideTitle(page) {
+    const labelledBy = page.getAttribute('aria-labelledby')
+    const label = labelledBy?.trim().split(/\s+/)
+      .map(id => document.getElementById(id)?.textContent.trim()).filter(Boolean).join(' ')
+    return label || page.querySelector('h1, h2')?.textContent.trim() || page.id
+  }
+
+  function buildOverview() {
+    const style = [...document.querySelectorAll('style[data-slide-style], link[rel="stylesheet"][data-slide-style]')]
+      .map(node => node.outerHTML).join('')
+    const defs = [...document.querySelectorAll('[data-slide-preview-defs]')].map(node => node.outerHTML).join('')
+    const previewDeck = deck.cloneNode(false)
+    previewDeck.hidden = false
+    previewDeck.classList.remove('slide-navigation-notes-open')
+    // Keep sibling positions for selectors such as :nth-child without rendering extra slides.
+    const placeholders = new Map([...deck.children].map(element => {
+      const placeholder = element.cloneNode(false)
+      placeholder.hidden = true
+      placeholder.style.setProperty('display', 'none', 'important')
+      return [element, placeholder]
+    }))
+    previewDeck.append(...placeholders.values())
+    const root = document.documentElement.cloneNode(false)
+    root.removeAttribute('data-inline-comment-picking')
+    const head = document.createElement('head')
+    const base = document.createElement('base')
+    base.href = document.baseURI
+    head.append(base)
+    head.insertAdjacentHTML('beforeend', '<meta charset="utf-8">' + style + '<style>' +
+      'body{background:white}main{width:100%;margin:0;min-height:100vh}' +
+      'section{padding-block:36px}*,*::before,*::after{animation:none!important}' +
+      '</style>')
+    const body = document.body.cloneNode(false)
+    body.insertAdjacentHTML('beforeend', defs)
+    body.append(previewDeck)
+    root.append(head, body)
+    for (const [i, page] of pages.entries()) {
+      const card = document.createElement('li')
+      card.className = 'slide-card'
+      const preview = document.createElement('div')
+      preview.className = 'slide-preview'
+      preview.setAttribute('aria-hidden', 'true')
+      preview.inert = true
+      const frame = document.createElement('iframe')
+      // Load the deck's relative assets while keeping scripts disabled inside previews.
+      frame.setAttribute('sandbox', 'allow-same-origin')
+      frame.tabIndex = -1
+      frame.loading = 'lazy'
+      const slide = page.cloneNode(true)
+      slide.hidden = false
+      slide.inert = false
+      slide.removeAttribute('data-comment-context')
+      for (const element of slide.querySelectorAll(':scope > aside, :scope > .note-scroll-controls')) element.remove()
+      for (const detail of slide.querySelectorAll('details')) detail.open = false
+      const placeholder = placeholders.get(page)
+      placeholder.replaceWith(slide)
+      frame.srcdoc = '<!doctype html>' + root.outerHTML
+      slide.replaceWith(placeholder)
+      preview.append(frame)
+      const button = document.createElement('button')
+      const number = document.createElement('span')
+      number.textContent = String(i + 1)
+      button.append(number, slideTitle(page))
+      button.onclick = () => jumpTo(i)
+      overviewButtons.push(button)
+      card.append(preview, button)
+      grid.append(card)
+    }
+    new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width) grid.style.setProperty('--slide-thumbnail-scale', entry.contentRect.width / 1440)
+    }).observe(grid.querySelector('.slide-preview'))
+  }
+
+  function setOverview(open) {
+    if (!open && !overview.hidden) overview.querySelector('form').reset()
+    deck.hidden = open
+    overview.hidden = !open
+    overviewToggle.setAttribute('aria-pressed', String(open))
+    if (!open) {
+      previous.disabled = index === 0 && cue.hidden
+      next.disabled = index === pages.length - 1
+      notes.disabled = more.disabled = !cue.hidden
+      return
+    }
+    stopRepeat()
+    if (!overviewButtons.length) buildOverview()
+    for (const [i, button] of overviewButtons.entries()) {
+      if (i === index) button.setAttribute('aria-current', 'true')
+      else button.removeAttribute('aria-current')
+    }
+    previous.disabled = next.disabled = notes.disabled = more.disabled = true
+    window.scrollTo(0, 0)
+  }
+
+  function focusThumbnail(slide) {
+    const button = overviewButtons[slide]
+    const headerHeight = overview.querySelector('.overview-head').getBoundingClientRect().height
+    grid.style.setProperty('--slide-overview-header-height', headerHeight + 'px')
+    button.focus({preventScroll: true})
+    button.parentElement.scrollIntoView({block: 'nearest'})
+  }
+
+  function moveThumbnailFocus(key, target) {
+    if (!['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(key)) return false
+    const focused = overviewButtons.indexOf(target)
+    const current = focused < 0 ? index : focused
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length
+    let destination = current
+    if (key === 'arrowleft') destination--
+    if (key === 'arrowright') destination++
+    if (key === 'arrowup') destination -= columns
+    if (key === 'arrowdown') destination += columns
+    if (overviewButtons[destination]) focusThumbnail(destination)
+    return true
+  }
+
+  function jumpTo(slide) {
+    show(slide)
+    deck.focus({preventScroll: true})
+  }
+
+  function installJumpForm(container, dialog) {
+    container.append(jumpTemplate.content.cloneNode(true))
+    const form = container.querySelector('form')
+    const field = form.querySelector('input')
+    const message = form.querySelector('p')
+    const range = `1–${pages.length}`
+    field.placeholder = range
+    message.id = dialog ? 'dialog-page-error' : 'overview-page-error'
+    function clearError() {
+      message.hidden = true
+      field.removeAttribute('aria-invalid')
+      field.removeAttribute('aria-describedby')
+    }
+    function showError() {
+      message.textContent = `請輸入 ${range} 的頁碼。`
+      message.hidden = false
+      field.setAttribute('aria-invalid', 'true')
+      field.setAttribute('aria-describedby', message.id)
+    }
+    field.addEventListener('beforeinput', event => {
+      if (!event.isComposing && event.data && /[^0-9０-９]/.test(event.data)) {
+        event.preventDefault()
+        showError()
+      }
+    })
+    field.addEventListener('input', event => {
+      if (event.isComposing) return
+      const normalized = field.value.replace(/[０-９]/g, digit => String(digit.charCodeAt(0) - 0xff10))
+      clearError()
+      if (/[^0-9]/.test(normalized)) {
+        field.value = ''
+        showError()
+      } else if (normalized !== field.value) {
+        field.value = normalized
+      }
+    })
+    form.addEventListener('reset', clearError)
+    form.onsubmit = event => {
+      event.preventDefault()
+      const page = Number(field.value)
+      if (!/^[0-9]+$/.test(field.value) || page < 1 || page > pages.length) {
+        showError()
+        field.focus()
+        return
+      }
+      form.reset()
+      if (dialog) dialog.close()
+      jumpTo(page - 1)
+    }
+    if (dialog) {
+      field.autofocus = true
+      dialog.addEventListener('close', () => form.reset())
+    }
+  }
+
+  installJumpForm(overview.querySelector('.overview-head'))
+  installJumpForm(jumpDialog, jumpDialog)
+  const jumpField = jumpDialog.querySelector('input')
+  const jumpPages = document.createElement('ol')
+  const searchLabel = document.createElement('label')
+  searchLabel.className = 'jump-search'
+  const search = document.createElement('input')
+  search.type = 'search'
+  search.autocomplete = 'off'
+  searchLabel.append('搜尋投影片', search)
+  const results = document.createElement('div')
+  const resultStatus = document.createElement('p')
+  resultStatus.setAttribute('role', 'status')
+  resultStatus.className = 'jump-search-status'
+  jumpPages.className = 'jump-pages'
+  jumpPages.setAttribute('aria-label', '投影片清單')
+  results.append(searchLabel, resultStatus, jumpPages)
+  jumpDialog.append(results)
+
+  const normalizeSearch = value => value.normalize('NFKC').toLowerCase().replace(/\s+/gu, ' ').trim()
+  let collection
+  let jumpButtons = []
+  function renderJumpResults() {
+    collection ??= pages.map((page, position) => {
+      const title = slideTitle(page)
+      const copy = page.cloneNode(true)
+      copy.querySelectorAll('script, style, template, [data-slide-search="off"], .note-scroll-controls').forEach(node => node.remove())
+      const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT)
+      const pieces = []
+      while (walker.nextNode()) pieces.push(walker.currentNode.nodeValue)
+      return { id: page.id, position, title, titleKey: normalizeSearch(title), body: normalizeSearch(pieces.join(' ')) }
+    })
+    const query = normalizeSearch(search.value)
+    const terms = query ? query.split(' ') : []
+    const matches = collection.filter(slide => terms.every(term => slide.titleKey.includes(term) || slide.body.includes(term)))
+    if (query) matches.sort((a, b) => Number(terms.every(term => b.titleKey.includes(term))) -
+      Number(terms.every(term => a.titleKey.includes(term))) || a.position - b.position)
+    jumpButtons = []
+    jumpPages.replaceChildren()
+    resultStatus.textContent = query ? matches.length ? matches.length + ' 張投影片' : '找不到符合的投影片' : ''
+    for (const slide of matches) {
+      const item = document.createElement('li')
+      const button = document.createElement('button')
+      const number = document.createElement('span')
+      const label = document.createElement('div')
+      number.textContent = String(slide.position + 1)
+      label.textContent = slide.title
+      if (query) {
+        const snippet = document.createElement('small')
+        const offsets = terms.map(term => slide.body.indexOf(term)).filter(offset => offset >= 0)
+        const middle = offsets.length ? Math.min(...offsets) : 0
+        const start = Math.max(0, middle - 24)
+        const end = Math.min(slide.body.length, start + 92)
+        snippet.textContent = (start ? '…' : '') + slide.body.slice(start, end) + (end < slide.body.length ? '…' : '')
+        label.append(snippet)
+      }
+      button.append(number, label)
+      button.onclick = () => {
+        jumpDialog.close()
+        jumpTo(pages.findIndex(page => page.id === slide.id))
+      }
+      button.tabIndex = -1
+      if (slide.position === index) button.setAttribute('aria-current', 'true')
+      jumpButtons.push(button)
+      item.append(button)
+      jumpPages.append(item)
+    }
+    setJumpSelection(query ? 0 : index)
+  }
+
+  function setJumpSelection(i, focus = false) {
+    const button = jumpButtons[i]
+    if (!button) return
+    jumpButtons.find(candidate => candidate.tabIndex === 0)?.setAttribute('tabindex', '-1')
+    button.tabIndex = 0
+    if (focus) button.focus({preventScroll: true})
+    else if (jumpDialog.open) button.scrollIntoView({block: 'nearest'})
+  }
+
+  search.addEventListener('input', event => { if (!event.isComposing) renderJumpResults() })
+  search.addEventListener('compositionend', renderJumpResults)
+  jumpDialog.addEventListener('keydown', event => {
+    if (event.isComposing || event.keyCode === 229) return
+    const {key, target} = event
+    const selected = jumpButtons.indexOf(target)
+    if (key === 'Escape') {
+      jumpDialog.close()
+    } else if ((key === 'ArrowRight' && target === jumpField) || (target === search && ['ArrowUp', 'ArrowDown'].includes(key))) {
+      setJumpSelection(jumpButtons.findIndex(button => button.tabIndex === 0), true)
+    } else if (target === search && key === 'Enter') {
+      jumpButtons.find(button => button.tabIndex === 0)?.click()
+    } else if (selected >= 0 && (key === 'ArrowUp' || key === 'ArrowDown')) {
+      setJumpSelection(Math.max(0, Math.min(jumpButtons.length - 1, selected + (key === 'ArrowUp' ? -1 : 1))), true)
+    } else if (selected >= 0 && key === 'ArrowLeft') {
+      (search.value ? search : jumpField).focus()
+    } else {
+      return
+    }
+    event.preventDefault()
+  })
+  function isBackdrop(event) {
+    if (event.target !== jumpDialog) return false
+    const {left, right, top, bottom} = jumpDialog.getBoundingClientRect()
+    return event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom
+  }
+  let backdropPress = false
+  jumpDialog.addEventListener('pointerdown', event => { backdropPress = isBackdrop(event) })
+  jumpDialog.addEventListener('click', event => {
+    if (backdropPress && isBackdrop(event)) jumpDialog.close()
+    backdropPress = false
+  })
+
+  function openJumpDialog() {
+    search.value = ''
+    backdropPress = false
+    jumpDialog.showModal()
+    renderJumpResults()
+  }
+  overviewToggle.onclick = () => {
+    const open = overview.hidden
+    setOverview(open)
+    if (open) focusThumbnail(index)
+    else {
+      window.scrollTo(0, 0)
+      deck.focus({preventScroll: true})
+    }
+  }
+  next.onclick = forward
+  previous.onclick = back
+  notes.onclick = () => notes.setAttribute('aria-pressed', String(deck.classList.toggle('slide-navigation-notes-open')))
+  more.onclick = () => {
+    const expand = !allDetails.every(item => item.open)
+    allDetails.forEach(item => { item.open = expand })
+    syncMore()
+  }
+  deck.addEventListener('toggle', syncMore, true)
+
+  let repeatTimer
+  let repeatingKey
+  function stopRepeat() {
+    clearTimeout(repeatTimer)
+    repeatingKey = undefined
+  }
+  function startRepeat(key, advance) {
+    stopRepeat()
+    repeatingKey = key
+    function tick() {
+      if (advance()) repeatTimer = setTimeout(tick, 200)
+      else stopRepeat()
+    }
+    repeatTimer = setTimeout(tick, 500)
+  }
+  function repeatPaging(event, advance) {
+    event.preventDefault()
+    if (event.repeat) return
+    stopRepeat()
+    if (advance()) startRepeat(event.key, advance)
+  }
+  window.addEventListener('keyup', event => {
+    if (event.key === repeatingKey || event.key === 'Meta') stopRepeat()
+  })
+  window.addEventListener('blur', stopRepeat)
+  document.addEventListener('visibilitychange', stopRepeat)
+  document.addEventListener('keydown', event => {
+    const path = event.composedPath()
+    const target = path[0]
+    if (event.defaultPrevented || jumpDialog.open || event.isComposing || path.some(node => node.id === 'inline-commentor') ||
+        document.documentElement.hasAttribute('data-inline-comment-picking') ||
+        path.some(node => node.matches?.('[data-slide-shortcuts="off"], audio[controls], video[controls]'))) return
+    if (event.key === 'Escape' && !overview.hidden) {
+      event.preventDefault()
+      overviewToggle.click()
+      return
+    }
+    if (event.altKey || event.ctrlKey || target.isContentEditable || target.closest?.('input, textarea, select')) return
+    const key = event.key.toLowerCase()
+    const first = !event.metaKey && key === 'home'
+    const last = !event.metaKey && key === 'end'
+    if (first || last) {
+      if (target.closest?.('aside,.note-scroll-controls')) return
+      event.preventDefault()
+      if (!event.repeat) {
+        stopRepeat()
+        jumpTo(first ? 0 : pages.length - 1)
+      }
+      return
+    }
+    const previousSlide = key === 'arrowup' || key === 'pageup'
+    const nextSlide = key === 'arrowdown' || key === 'pagedown'
+    if (overview.hidden && (previousSlide || nextSlide) &&
+        (!event.metaKey || key.startsWith('arrow')) &&
+        (event.metaKey || !target.closest?.('aside,.note-scroll-controls'))) {
+      const advance = () => {
+        const destination = index + (nextSlide ? 1 : cue.hidden ? -1 : 0)
+        if (destination < 0 || destination >= pages.length) return false
+        jumpTo(destination)
+        return true
+      }
+      repeatPaging(event, advance)
+      return
+    }
+    if (event.metaKey) {
+      if (!event.repeat) stopRepeat()
+      return
+    }
+    if (key === 'j') {
+      event.preventDefault()
+      if (!event.repeat) {
+        stopRepeat()
+        openJumpDialog()
+      }
+      return
+    }
+    if (key === 'd') {
+      event.preventDefault()
+      if (!event.repeat) overviewToggle.click()
+      return
+    }
+    if (!overview.hidden) {
+      if (moveThumbnailFocus(key, target)) event.preventDefault()
+      return
+    }
+    if (key === ' ' && !event.shiftKey && target.closest?.('button, summary')) return
+    const advance = key === 'arrowright' || (key === ' ' && !event.shiftKey) ? forward :
+      key === 'arrowleft' || (key === ' ' && event.shiftKey) ? back : null
+    if (advance) {
+      repeatPaging(event, advance)
+      return
+    }
+    if (event.repeat) return
+    if (key === 'm' && !more.hidden) more.click()
+    else if (key === 'n' && !notes.hidden) notes.click()
+    else return
+    event.preventDefault()
+  })
+  // The preview calls these hooks before and after a checked revision reloads.
+  window.htmlReviewNavigation = {
+    capture() {
+      return {
+        slide: pages[index].id,
+        cue: !cue.hidden,
+        overview: !overview.hidden,
+        notes: deck.classList.contains('slide-navigation-notes-open'),
+        details: allDetails.filter(item => item.open && item.id).map(item => item.id)
+      }
+    },
+    restore(state) {
+      const slide = pages.findIndex(page => page.id === state?.slide)
+      if (slide < 0) return
+      show(slide)
+      deck.classList.toggle('slide-navigation-notes-open', Boolean(state.notes))
+      notes.setAttribute('aria-pressed', String(Boolean(state.notes)))
+      const openDetails = (state.details || []).map(item => typeof item === 'number' ? legacyDetailIds[item] : item)
+      allDetails.forEach(item => { if (item.id) item.open = openDetails.includes(item.id) })
+      syncMore()
+      if (state.cue && pages[slide].dataset.cue) showCue(slide)
+      if (state.overview) setOverview(true)
+    }
+  }
+  let initialSlide = ''
+  try { initialSlide = decodeURIComponent(location.hash.slice(1)) } catch { /* Ignore malformed links. */ }
+  show(pages.findIndex(page => page.id === initialSlide))
+})()
+</script></body></html>
